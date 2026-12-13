@@ -2217,7 +2217,11 @@ function parseChapter(source,options,resolve,doc=document){
       originalPaths.set(el,originals);
     }
     if(!directiveWarnings.length && !body.textContent.trim() && !body.querySelector('img,video,audio,iframe,svg,canvas,hr,table') && !Object.keys(settings).length && !part.body.includes('\u0001hidden'))continue;
-    slides.push({miniChapter:part.miniChapter,start,raw,body,settings,directiveWarnings,resolve,notes:fenced.restore(notes).trim(),title:body.querySelector('h1,h2,h3,h4')?.textContent || 'Slide '+(slides.length+1)});
+    const heading=body.querySelector('h1,h2,h3,h4')?.textContent;
+    // Keep saved places compatible with the original heading-based IDs.
+    const bookmarkTitle=heading || 'Slide '+(slides.length+1);
+    const title=heading || slideMediaName(body,settings) || bookmarkTitle;
+    slides.push({miniChapter:part.miniChapter,start,raw,body,settings,directiveWarnings,resolve,notes:fenced.restore(notes).trim(),title,bookmarkTitle});
   }
   return {css,slides,name,cover};
 }
@@ -2235,6 +2239,13 @@ function mediaOnlyLayout(card,body){
   for(const item of media){
     for(let parent=item.parentElement;parent!==body;parent=parent.parentElement)parent.classList.add('media-wrapper');
   }
+}
+function slideMediaName(body,settings){
+  const media=body.querySelector('img[src],video[src],audio[src],video source[src],audio source[src]');
+  const path=originalPaths.get(media)?.src || settings['data-background-image'] || settings['data-background'];
+  if(!path || /^(data|blob):/i.test(path) || CSS.supports('color',path))return '';
+  const clean=path.split(/[?#]/,1)[0].replace(/^(?:https?:)?\/\/[^/]+/i,'');
+  return decodeFilePath(clean.split(/[\\/]/).pop());
 }
 function renderCard(p,i){
   const doc=p.body.ownerDocument;
@@ -2334,8 +2345,8 @@ function updateSource(name){
       if(!parsed.slides.length)throw Error('Add slide content to update the preview.');
       const occurrences=new Map();
       const slides=parsed.slides.map(slide=>{
-        const count=occurrences.get(slide.title) || 0;occurrences.set(slide.title,count+1);
-        return {...slide,chapter,markId:JSON.stringify([file.name,slide.title,count])};
+        const count=occurrences.get(slide.bookmarkTitle) || 0;occurrences.set(slide.bookmarkTitle,count+1);
+        return {...slide,chapter,markId:JSON.stringify([file.name,slide.bookmarkTitle,count])};
       });
       updates.push({chapter,parsed,slides,inputOptions,outputOptions:{...options}});
     }
@@ -2713,9 +2724,9 @@ function loadDeck(files,title,resolve,identity=title,format){
     styles.push(parsed.css);groups.push(chapter);
     const occurrences=new Map();
     for(const slide of parsed.slides){
-      const occurrence=occurrences.get(slide.title) || 0;
-      occurrences.set(slide.title,occurrence+1);
-      const markId=JSON.stringify([file.name,slide.title,occurrence]);
+      const occurrence=occurrences.get(slide.bookmarkTitle) || 0;
+      occurrences.set(slide.bookmarkTitle,occurrence+1);
+      const markId=JSON.stringify([file.name,slide.bookmarkTitle,occurrence]);
       list.push({...slide,chapter,group:groups.length-1,markId});
     }
     chapter.end=list.length;
@@ -5488,7 +5499,7 @@ $('new-chapter-form').onsubmit=async event=>{
   const opts=defaultSeparators(activeBreaks),parsed=parseChapter(text,opts,chapterResolver(name,deckResolve));
   if(parsed.slides.length!==1){error.textContent='Choose a heading that is not a slide break.';return}
   const chapter={file:name,name:title,inputOptions:{...opts},outputOptions:{...opts},css:parsed.css,cover:parsed.cover};
-  const slide=parsed.slides[0],page={...slide,chapter,markId:JSON.stringify([name,slide.title,0])};
+  const slide=parsed.slides[0],page={...slide,chapter,markId:JSON.stringify([name,slide.bookmarkTitle,0])};
   newDialog.inert=true;
   let handle;
   try{

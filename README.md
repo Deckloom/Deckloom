@@ -4,7 +4,7 @@
 
 Deckloom turns a folder of plain Markdown files into presentations you can run offline in your browser. Reuse chapters across talks, drag them into order, and let Deckloom fit images and videos to each slide.
 
-**[Download Deckloom](https://raw.githubusercontent.com/Deckloom/Deckloom/main/Deckloom.html)** · **[Try the interactive demo](https://deckloom.github.io/demo/)**
+**[Open Deckloom](https://deckloom.github.io/Deckloom/)** · **[Download Deckloom](https://raw.githubusercontent.com/Deckloom/Deckloom/main/Deckloom.html)** · **[Try the interactive demo](https://deckloom.github.io/demo/)**
 
 ![Drag an image and a video into the Markdown editor and see them fit the slide in the live preview](docs/drop-media.gif)
 
@@ -20,6 +20,10 @@ I also reuse chapters across talks. Keeping one Markdown file per chapter means 
 
 ## Get started
 
+Open only trusted presentations. A Markdown file can contain embedded HTML and load external media.
+
+![Create a folder and write your first Markdown slide](docs/create.gif)
+
 Double-click **Deckloom.html** and choose **Open folder**. A folder with saved presentations opens in the Library. A plain folder of Markdown chapters opens directly. Deckloom runs locally in your browser.
 
 To build the portable app from source on Linux or macOS, run `python3 build.py --standalone Deckloom.html`. On Windows use `py build.py --standalone Deckloom.html`. This produces one file without demo content.
@@ -27,6 +31,8 @@ To build the portable app from source on Linux or macOS, run `python3 build.py -
 On the first launch with an empty viewer, follow the floating **Quick tutorial** to find **Open folder**, the chapter sidebar, and **Map**. Choose **Skip** or press **Escape** to dismiss it. Reopen it from **Quick tutorial** in the sidebar.
 
 ## Present your own Markdown
+
+![Drop the folder into Deckloom](docs/dropin.gif)
 
 The browser may call folder selection an “upload” and count all files in the folder and its subfolders. Deckloom processes them locally. It reads top-level Markdown chapters and resolves the local media they reference.
 
@@ -37,6 +43,8 @@ The browser may call folder selection an “upload” and count all files in the
 Files start in natural filename order. Prefix names with numbers to set the initial order. Drag the dotted handle beside a chapter to move all its slides. Keyboard users can focus a handle and press Up or Down. The viewer remembers the order in the current browser when local storage is available, using the folder name. To carry an order to another computer, use numbered filenames.
 
 ## Choose or build a presentation
+
+![Switch between presentations in the Library](docs/share.gif)
 
 **Library** sits beside **Map**. Each presentation shows the first visible slide, chapter order and slide count. **Open** resumes the saved position. **Present** starts at the first visible slide. **Arrange** changes which chapters belong to that presentation.
 
@@ -60,6 +68,8 @@ Duration is an estimate for planning. When only some chapters have a duration, t
 
 ## Share Markdown between presentations
 
+![Edit a chapter shared by two presentations](docs/correct.gif)
+
 Use **Save presentation as…** to create named presentations in the folder index. To define presentations manually, place a file named `chapterbook.json` in the folder you select. Give each talk a name and an ordered list of chapter paths, using forward slashes.
 
 ```json
@@ -72,6 +82,8 @@ Use **Save presentation as…** to create named presentations in the folder inde
 Open that folder once and use **Presentation** in the header to switch talks. A shared file appears wherever you list it. Media paths resolve relative to the Markdown file. The editor carries successful edits to a shared chapter across talks in the open session. Use **Download .md** to keep an edit on disk. Each talk keeps its own local outline, bookmarks and named versions. **Export presentation** packages the selected talk. Without a manifest or named presentations, the viewer uses all top-level Markdown chapters.
 
 ## Chapter names and slide breaks
+
+![See where chapters and media belong](docs/folders.gif)
 
 Add the following front matter at the very top of any chapter. The sidebar displays the value of `name`. Files without a name use their filenames.
 
@@ -127,6 +139,8 @@ The build uses the Python standard library. The bundled Marked parser's license 
 
 ## Find a slide during questions
 
+![Find a slide and return to your place](docs/return.gif)
+
 Press `/` or use **Search slide text** in the sidebar. Type part of a chapter name, slide heading or phrase from the slide body. Body matches include a highlighted snippet. Press Enter for the first result or click the slide you want. After jumping, **Return to talk** takes you back to your original slide and reveal step, even if you visited several chapters during the question.
 
 ## Hide the sidebar and show progress
@@ -148,6 +162,8 @@ On the other computer, open the same chapter folder, then click **Restore setup*
 
 ## Hide chapters for a talk
 
+![Hide an optional chapter without deleting it](docs/hide.gif)
+
 Drag a chapter by its dotted handle into **Hidden** in the sidebar, or use its trash icon. Overview, Slides, Scroll, search and page counts follow the visible chapters. Open **Hidden (Trash)** and click a chapter to expand its slide titles in the left pane. Click any title to preview that slide. Click outside to collapse the preview. Right-click the hidden chapter and choose **Restore chapter**, or drag its handle back into the chapter list. Bookmarks in hidden chapters reappear when you show them. The viewer remembers hidden chapters locally and includes them in **Export setup**.
 
 ## Organize subchapters
@@ -157,6 +173,8 @@ Drag a chapter's dotted handle onto the middle of another chapter. A highlighted
 The triangle folds a branch in the sidebar. Presentation order follows each chapter and then its descendants. Moving or hiding a parent moves or hides its whole branch. The Overview groups subchapters beneath their parents, and setup export and restore preserve the hierarchy.
 
 ## Move several chapters together
+
+![Drag chapters into a new order](docs/order.gif)
 
 Ctrl-click chapters (⌘-click on Mac) in Map or the sidebar. Drag any selected chapter’s dotted handle. Drop on a chapter’s center to nest the group, at either edge to place it beside that chapter, or in **Hidden** to skip it. The group keeps its outline order. Selecting a parent and one of its descendants moves the whole branch once. Dragging an unselected chapter’s handle moves that chapter on its own.
 
@@ -175,6 +193,10 @@ Choose **Present ▾ → Rehearse**, then present normally. Choose **Finish rehe
 
 ## Chapter transitions and typography
 
+![Preview and switch themes](docs/themes.gif)
+
+![Preview a transition in Settings](docs/motion.gif)
+
 Open **Settings → Transitions**. **Main chapters**, **Subchapters**, and **Ordinary slides** each have an **Element entrance**. For a dramatic chapter opening, choose **Fly in from screen edges** under Main chapters and **Fly in** or **None** under Ordinary slides. The screen-edge effect brings headings, paragraphs, pictures, and list items in from different random directions. Under **Fragment reveals**, pick a separate effect or choose **Use slide entrance**. Preview the reveal in the dialog. Choose **Use ordinary slide setting** to share an entrance. **Preview** plays the chosen section’s settings on the current slide.
 
 Main chapters also have a **Chapter transition** for the whole slide. Subchapters keep their backgrounds stationary and animate the content with their selected element entrance. Subchapter settings apply when moving between nested chapter files in one tree or across a subchapter separator. Each section has its own **Animation speed**. Ordinary slides default to a fast fade-in. Subchapter content flies in at normal speed. New presentations use a slow zoom with fly-in from screen edges for main chapters and fragment reveals. Scroll view and the device’s reduced-motion preference suppress these animations.
@@ -186,6 +208,8 @@ Open **Settings → Appearance** in the left sidebar and use **Customize selecte
 Choose **Export index** and place the downloaded **deckloom-index.md** directly in the folder selected with **Open folder**. On the next open, Deckloom reads it automatically, including chapter order, nesting, hidden chapters, bookmarks, position, transitions, and typography. Export again to keep later changes. For a folder with **chapterbook.json**, switch to each talk you want to configure before exporting; the index keeps settings under each talk’s name. **Export setup** and **Restore setup** remain available for manually loading a single arrangement.
 
 ## Zoomable slide map
+
+![Open the chapter Map](docs/openmap.gif)
 
 Open **Map** to browse the visible top-level chapters along a path that alternates direction on each row. Each chapter shows its first slide. Expand its heading to see nested chapters and slide previews. Drop selected chapters on a path arrow to insert them there. Click a chapter card to unfold or fold it, or use **Jump to topic** for a heading-only slide. Drag to box-select items. Alt-drag, middle-drag or swipe to pan. Roll the mouse wheel up or down to zoom around the pointer from 35% to 200%. The **−** and **+** controls and keys also zoom. The outlined thumbnail marks your current slide. Select a thumbnail to present it, or press Escape to return.
 
@@ -199,6 +223,8 @@ A single video with text gets the full slide width, with a small margin. Its tit
 In the sidebar, **Video autoplay** offers **Off**, **With sound**, and **Muted** for native video files. It starts the first visible video on the active slide and pauses it when you leave. The browser may require a click for playback with sound. Use the player controls in that case. The setting is remembered locally and included in talk setups and exports.
 
 ## Media-only slides
+
+![Choose how videos start](docs/playback.gif)
 
 Put an image or video on its own slide for a centered, near-full-slide view. Small images scale up and keep their aspect ratio. Multiple items share the available space. Chapter names appear in navigation; only authored content appears on slides.
 
@@ -214,6 +240,8 @@ Place a Reveal-style slide comment immediately above the heading. The image fill
 With `cover`, a narrow screen crops the edges of the image. Use `contain` when the entire image should be visible. Fragment comments work on background slides too.
 
 ## Edit raw Markdown
+
+![Open the Markdown editor beside the preview](docs/openedit.gif)
 
 Click **Edit** beside **Slides** to edit the current chapter alongside its slide preview. On narrow screens the editor sits above the preview. The editor follows chapter navigation and includes front matter, Reveal comments, media references and speaker notes. Changes update this session and its standalone HTML exports. **Download .md** saves the current chapter with its original filename. Use that download to replace your source file if you want to keep the changes after reloading.
 
@@ -265,6 +293,8 @@ In the **Presenter window**, choose **Start rehearsal** to see a live total and 
 
 ## Build several talks from the same chapters
 
+![Create a presentation from selected chapters](docs/newtalk.gif)
+
 Open Save & export in the sidebar, choose Save presentation as… and enter a new name. Save deckloom-index.md in the presentation folder. Reopening the folder restores the named presentations in the Presentation menu. Use **Save & export → Static HTML** or **PDF slides** to share a finished talk. For PDF, choose Save as PDF in the print dialog.
 
 
@@ -287,11 +317,15 @@ Covers appear in the library, folded chapter map, sidebar previews and top chapt
 
 ## Preparing and sharing a talk
 
+![Check media and slide layout](docs/check.gif)
+
 Press **Ctrl+K** or **⌘K** to find slides and commands. Press **?** for shortcuts and the quick tutorial. Under **Chapters**, the **…** button opens chapter previews and visibility controls.
 
 If a formatting comment has an unclosed quote, Deckloom skips that comment and leaves your Markdown untouched. Click the warning beside **Slide settings** or open **Map → Media check** to find affected slides and source locations.
 
 ### Export privacy
+
+![Choose an export format and privacy options](docs/export.gif)
 
 **Save & export** lists what each format includes before you download. Static HTML, PDF slides, student worksheets and audience handouts exclude speaker notes, hidden chapters and bookmarks. Clear **Include reveal content** to remove fragments even if you have already shown them. **Student worksheet** starts with this option off and adds writing space. Check ordinary text, solution slides, links and media for answers before sharing.
 
