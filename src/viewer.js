@@ -937,11 +937,13 @@ function syncChapterSelection(){
     if(node.slide)continue;
     const chapter=node.chapter || chapters[Number(node.dataset.index)];
     node.classList.toggle('chapter-picked',selected.has(chapter));
+    node.querySelector(':scope > .chapter')?.setAttribute('aria-pressed',String(selected.has(chapter)));
   }
 }
 function bindSlideChoice(node,page){
   node.slide=page;
   node.classList.add('selectable-slide');
+  node.title='Ctrl/⌘-click or drag across rows to select multiple slides';
   node.setAttribute('aria-pressed',String(mapPickedSlides.has(page)));
   node.addEventListener('click',e=>toggleSlidePick(e,page),true);
   bindSlideMenu(node,page);
@@ -1524,6 +1526,7 @@ function navigation(){
     chapters.forEach((c,i)=>{
       if(c.excluded || lineage(c.parent).some(parent=>collapsed.has(parent)))return;
       const b=document.createElement('button');b.className='chapter';b.classList.toggle('active',c===p.chapter);
+      b.title='Ctrl/⌘-click or drag across rows to select multiple chapters';
       const n=document.createElement('small');n.textContent=String(++visibleNumber).padStart(2,'0');b.append(n,c.name);
       if(railPreviews.checked && pages[c.start])b.prepend(chapterPreview(pages[c.start]));
       const active=c===p?.chapter,hasChildren=chapters.some(child=>child.parent===c && !child.excluded);
@@ -2120,7 +2123,7 @@ function enableBoxSelection(surface){
       (surface.closest('dialog') || document.body).append(drag.box);
     }
     const left=Math.min(drag.x,e.clientX),top=Math.min(drag.y,e.clientY);
-    const right=Math.max(drag.x,e.clientX),bottom=Math.max(drag.y,e.clientY);
+    const right=Math.max(drag.x,e.clientX,left+1),bottom=Math.max(drag.y,e.clientY,top+1);
     Object.assign(drag.box.style,{left:left+'px',top:top+'px',width:right-left+'px',height:bottom-top+'px'});
     for(const [set,initial] of drag.baseline){set.clear();for(const item of initial)set.add(item)}
     for(const {node,set,value} of drag.targets){
@@ -2162,7 +2165,9 @@ function mapSlide(i,cover=false){
   bindSlideMenu(button,p);
   button.setAttribute('aria-pressed',String(mapPickedSlides.has(p)));
   button.onclick=e=>{
-    if(toggleSlidePick(e,p))return;
+    if(cover && button.parentElement?.hasAttribute('data-folded')){
+      if(modifierSelect(e,p.chapter))return;
+    }else if(toggleSlidePick(e,p))return;
     $('map').close();jump(i,true);
   };
   return button;
@@ -2209,6 +2214,9 @@ function mapChapter(chapter,children,openBranch,order){
   (children.get(chapter) || []).forEach((child,i)=>section.append(mapChapter(child,children,openBranch,order+'.'+(i+1))));
   section.append(panel);
   function expand(on){
+    // A folded cover represents the whole chapter. Expanded previews are slides.
+    if(on)bindSlideMenu(first,pages[chapter.start]);
+    else bindChapterMenu(first,chapter);
     toggle.setAttribute('aria-expanded',on);panel.hidden=!on;section.toggleAttribute('data-folded',!on);
     if(cover){
       const size=count+(count===1?' slide':' slides');
