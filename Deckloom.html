@@ -1624,6 +1624,23 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
  .card .content .fragment:is(.grow,.shrink,.fade-out,.semi-fade-out,.fade-in-then-out,.fade-in-then-semi-out,.current-visible,[class*="highlight-"]){transition-property:opacity,visibility,color,scale;transition-duration:var(--reveal-time,0ms)}
 }
+
+/* Keep selected rows distinguishable from the current slide and hover. */
+#chapters .chapter-row.chapter-picked,
+#chapters .selectable-slide[aria-pressed=true]{
+  background:color-mix(in srgb,var(--accent) 18%,var(--panel));
+  color:var(--ink);outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px
+}
+#chapters .chapter-picked .chapter small,
+#chapters .selectable-slide[aria-pressed=true] .slide-number,
+#map-grid section.chapter-picked > .map-heading .chapter-order{
+  background:var(--ink);color:var(--panel);border-radius:3px;box-shadow:0 0 0 2px var(--ink);opacity:1
+}
+#chapters .chapter-row.chapter-picked::after,
+#chapters .selectable-slide[aria-pressed=true]::after{
+  content:'✓';position:absolute;inset-inline-start:-6px;top:50%;transform:translateY(-50%);
+  color:var(--panel);background:var(--ink);border-radius:50%;font:bold 12px/16px sans-serif;text-align:center;width:16px;pointer-events:none
+}
 </style></head>
 <body><header><button id="menu" title="Show or hide chapters" aria-label="Toggle chapters" aria-controls="rail"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM9 3v18"/></svg></button><b class="brand" title="Same chapters. Different audience. New talk."><span class="brand-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8">
   <path d="M9 10V6h7a10 10 0 0 1 0 20H9V15"/>
@@ -1638,7 +1655,7 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
   <path d="M9 10V6h7a10 10 0 0 1 0 20H9V15"/>
   <path d="M5 12.5h11.5M13 18h6" stroke-linecap="round"/>
 </svg></span>
-    <h1 id="welcome-title">Welcome to <span class="welcome-name">Deckloom <small>v.0.9</small></span></h1>
+    <h1 id="welcome-title">Welcome to <span class="welcome-name">Deckloom <small>v.0.10</small></span></h1>
     <p>Drag your presentation folder here, or choose <strong>Open folder</strong>.</p>
     <button id="welcome-open">Open folder</button>
     <p id="welcome-status" role="status"></p>
@@ -1649,7 +1666,7 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
 
 <button id="save-menu" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save &amp; export</button>
 <input id="setup-file" type="file" accept=".md,text/markdown" hidden>
-<div class="side-end"><small class="rail-version">v.0.9 · <a style="color:inherit" href="https://github.com/Deckloom/Deckloom/blob/main/LICENSE" title="GPLv3 · Free software without warranty. Full terms in the HTML source." target="_blank" rel="noopener">GPLv3</a></small><button id="shortcuts" title="Keyboard shortcuts and quick tutorial" aria-label="Keyboard shortcuts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM5 9h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M5 12h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M8 15h8"/></svg></button></div>
+<div class="side-end"><small class="rail-version">v.0.10 · <a style="color:inherit" href="https://github.com/Deckloom/Deckloom/blob/main/LICENSE" title="GPLv3 · Free software without warranty. Full terms in the HTML source." target="_blank" rel="noopener">GPLv3</a></small><button id="shortcuts" title="Keyboard shortcuts and quick tutorial" aria-label="Keyboard shortcuts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM5 9h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M5 12h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M8 15h8"/></svg></button></div>
 </div></aside><div id="rail-divider" role="separator" aria-label="Chapter sidebar width" aria-orientation="vertical" aria-controls="rail" tabindex="0" title="Drag or use arrow keys to resize chapters"></div>
 <main><div class="bar"><div class="modes" aria-label="Reading mode"><button id="edit-source" aria-keyshortcuts="M" title="Edit Markdown (M)" aria-pressed="false" aria-controls="source-pane"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg>Edit</button><button id="present" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0h8"/></svg>Slides</button><button id="read" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12q2 0 2 2v12M6 3q-2 0-2 2v3h4M8 17V5q0-2-2-2M5 17h16q0 4-3 4H8q-3 0-3-4ZM11 8h6m-6 4h4"/></svg>Scroll</button></div><button id="markup-issues" hidden title="Review ignored formatting in Media check" aria-label="Check Markdown formatting">⚠</button><button id="slide-details" aria-label="Slide settings" title="Slide settings" aria-controls="inspector" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14"/><path d="M13 4h4v12h-4z" fill="currentColor" opacity=".3" stroke="none"/></svg><span>Slide settings</span></button></div><div role="status" id="setup-status" hidden></div><div role="alert" id="error" hidden></div><div id="workspace"><section id="source-pane" hidden><div class="source-heading"><label for="source-text" id="source-file">Markdown</label><small id="shared-usage"></small><small id="source-dirty" role="status" hidden>Unsaved changes</small></div><div class="source-tools" role="group" aria-label="Chapter actions"><button id="order-slides" aria-haspopup="dialog">Reorder slides</button><button id="write-source">Save</button><button id="save-source">Download .md</button></div><div id="format-tools" aria-label="Markdown formatting"><div class="format-group" role="group" aria-label="Text"><small>Text</small><div><button data-format="bold" aria-label="Bold" title="Bold"><b>B</b></button><button data-format="italic" aria-label="Italic" title="Italic"><i>I</i></button><button data-format="strike" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button><button data-format="code" aria-label="Inline code" title="Inline code">&lt;/&gt;</button></div></div><div class="format-group" role="group" aria-label="Blocks"><small>Blocks</small><div><button data-format="heading" aria-label="Heading" title="Heading">H</button><button data-format="list" aria-label="List" title="List">☷</button><button data-format="quote" aria-label="Quote" title="Quote">❝</button></div></div><div class="format-group" role="group" aria-label="Reveal"><small>Reveal</small><div><button data-format="fragment" aria-label="Add fragment" title="Add fragment">▷</button><button data-format="bold-fragment" aria-label="Bold fragment" title="Bold fragment">▷<b>B</b></button><button data-format="comment" aria-label="Toggle comment" title="Hide selected content or uncomment it">Comment</button></div></div></div><div id="source-wrap"><div id="source-mask" aria-hidden="true"><pre id="source-lines"></pre></div><textarea aria-haspopup="menu" id="source-text" spellcheck="false"></textarea></div><div id="format-menu" role="menu" aria-label="Format selected Markdown" hidden></div><small id="source-status" role="status"></small></section><div id="viewport" tabindex="0" aria-label="Slides"></div><section id="trash-preview" hidden aria-label="Hidden chapter preview"><div class="trash-preview-tools"><strong id="trash-location"></strong><button id="trash-prev" aria-label="Previous hidden slide">←</button><button id="trash-next" aria-label="Next hidden slide">→</button><button id="trash-close" data-close-icon aria-label="Close hidden chapter preview">×</button></div><div id="trash-slide"></div></section></div>
 <button id="return-main" hidden>← Return to main view</button><button id="exit-presentation" hidden>Exit presentation view</button><footer><button id="resume" hidden>Return to talk</button><button id="location" aria-live="polite" title="Switch between slide numbers and percentage"></button><progress id="progress" aria-label="Presentation progress" value="1" max="1"></progress><div class="playback"><button id="bookmark" aria-keyshortcuts="B" title="Toggle bookmark (B)" aria-label="Bookmark slide" aria-pressed="false">Bookmark</button> <div class="present-split"><button id="presentation-mode" aria-keyshortcuts="P" title="Presentation view (P)" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20z"/></svg>Present</button><button id="present-options" title="Presentation options" aria-label="Presentation options" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div> <button id="prev" aria-label="Previous step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button> <button id="next" aria-label="Next step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></footer><output id="presentation-counter" hidden></output></main><section id="inspector" aria-label="Slide settings" hidden>
@@ -2767,11 +2784,13 @@ function syncChapterSelection(){
     if(node.slide)continue;
     const chapter=node.chapter || chapters[Number(node.dataset.index)];
     node.classList.toggle('chapter-picked',selected.has(chapter));
+    node.querySelector(':scope > .chapter')?.setAttribute('aria-pressed',String(selected.has(chapter)));
   }
 }
 function bindSlideChoice(node,page){
   node.slide=page;
   node.classList.add('selectable-slide');
+  node.title='Ctrl/⌘-click or drag across rows to select multiple slides';
   node.setAttribute('aria-pressed',String(mapPickedSlides.has(page)));
   node.addEventListener('click',e=>toggleSlidePick(e,page),true);
   bindSlideMenu(node,page);
@@ -3354,6 +3373,7 @@ function navigation(){
     chapters.forEach((c,i)=>{
       if(c.excluded || lineage(c.parent).some(parent=>collapsed.has(parent)))return;
       const b=document.createElement('button');b.className='chapter';b.classList.toggle('active',c===p.chapter);
+      b.title='Ctrl/⌘-click or drag across rows to select multiple chapters';
       const n=document.createElement('small');n.textContent=String(++visibleNumber).padStart(2,'0');b.append(n,c.name);
       if(railPreviews.checked && pages[c.start])b.prepend(chapterPreview(pages[c.start]));
       const active=c===p?.chapter,hasChildren=chapters.some(child=>child.parent===c && !child.excluded);
@@ -3950,7 +3970,7 @@ function enableBoxSelection(surface){
       (surface.closest('dialog') || document.body).append(drag.box);
     }
     const left=Math.min(drag.x,e.clientX),top=Math.min(drag.y,e.clientY);
-    const right=Math.max(drag.x,e.clientX),bottom=Math.max(drag.y,e.clientY);
+    const right=Math.max(drag.x,e.clientX,left+1),bottom=Math.max(drag.y,e.clientY,top+1);
     Object.assign(drag.box.style,{left:left+'px',top:top+'px',width:right-left+'px',height:bottom-top+'px'});
     for(const [set,initial] of drag.baseline){set.clear();for(const item of initial)set.add(item)}
     for(const {node,set,value} of drag.targets){
@@ -3992,7 +4012,9 @@ function mapSlide(i,cover=false){
   bindSlideMenu(button,p);
   button.setAttribute('aria-pressed',String(mapPickedSlides.has(p)));
   button.onclick=e=>{
-    if(toggleSlidePick(e,p))return;
+    if(cover && button.parentElement?.hasAttribute('data-folded')){
+      if(modifierSelect(e,p.chapter))return;
+    }else if(toggleSlidePick(e,p))return;
     $('map').close();jump(i,true);
   };
   return button;
@@ -4039,6 +4061,9 @@ function mapChapter(chapter,children,openBranch,order){
   (children.get(chapter) || []).forEach((child,i)=>section.append(mapChapter(child,children,openBranch,order+'.'+(i+1))));
   section.append(panel);
   function expand(on){
+    // A folded cover represents the whole chapter. Expanded previews are slides.
+    if(on)bindSlideMenu(first,pages[chapter.start]);
+    else bindChapterMenu(first,chapter);
     toggle.setAttribute('aria-expanded',on);panel.hidden=!on;section.toggleAttribute('data-folded',!on);
     if(cover){
       const size=count+(count===1?' slide':' slides');

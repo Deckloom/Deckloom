@@ -176,7 +176,7 @@ The triangle folds a branch in the sidebar. Presentation order follows each chap
 
 ![Drag chapters into a new order](docs/order.gif)
 
-Ctrl-click chapters (⌘-click on Mac) in Map or the sidebar. Drag any selected chapter’s dotted handle. Drop on a chapter’s center to nest the group, at either edge to place it beside that chapter, or in **Hidden** to skip it. The group keeps its outline order. Selecting a parent and one of its descendants moves the whole branch once. Dragging an unselected chapter’s handle moves that chapter on its own.
+Ctrl-click chapters (⌘-click on Mac) in Map or the sidebar. You can also drag across several rows to select them. Right-click a selected chapter title or folded Map cover and choose **New presentation from selection…** to start a talk with those chapters. Expand a chapter to select individual slides. Drag any selected chapter’s dotted handle. Drop on a chapter’s center to nest the group, at either edge to place it beside that chapter, or in **Hidden** to skip it. The group keeps its outline order. Selecting a parent and one of its descendants moves the whole branch once. Dragging an unselected chapter’s handle moves that chapter on its own.
 
 ## Speaker notes and standalone export
 
@@ -352,7 +352,7 @@ Choose **Apply slide breaks** to reparse the current talk. Explicit formats over
 
 ### Export selected chapters and slides as Markdown
 
-In **Map** or the chapter sidebar, drag a selection box or Ctrl-click (⌘-click on Mac) chapter headings to select whole chapter files, or slide thumbnails to select individual slides. You can mix both. Right-click a selected item, choose **Export as new Markdown chapter…**, enter a filename, and download the new chapter. Slides appear once in presentation order. The chapter-only slide map also supports exporting its selection in the displayed order.
+In **Map** or the chapter sidebar, drag a selection box or Ctrl-click (⌘-click on Mac) chapter headings to select whole chapter files, or slide thumbnails to select individual slides. You can mix both. Right-click a selected item, choose **Export as new Markdown file…**, enter a filename, and download the new chapter. Slides appear once in presentation order. The chapter-only slide map also supports exporting its selection in the displayed order.
 
 The download contains Markdown, including slide directives, fragments, and speaker notes. Media references retain their original paths. Place the new chapter beside the source chapters so its relative links resolve, or adjust the paths if combining chapters from different directories.
 
