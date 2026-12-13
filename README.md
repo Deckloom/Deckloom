@@ -4,7 +4,7 @@
 
 Deckloom turns a folder of plain Markdown files into presentations you can run offline in your browser. Reuse chapters across talks, drag them into order, and let Deckloom fit images and videos to each slide.
 
-**[Open Deckloom](https://deckloom.github.io/Deckloom/)** · **[Download Deckloom](https://raw.githubusercontent.com/Deckloom/Deckloom/main/Deckloom.html)** · **[Try the interactive demo](https://deckloom.github.io/demo/)**
+**[Open Deckloom](https://deckloom.github.io/Deckloom/)** · **[Download from the homepage](https://deckloom.github.io/)** · **[Try the interactive demo](https://deckloom.github.io/demo/)**
 
 ![Drag an image and a video into the Markdown editor and see them fit the slide in the live preview](docs/drop-media.gif)
 
