@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+  <defs>
+    <mask id="loom-left"><path fill="white" stroke="none" d="M0 0h32v32H0z"/><circle cx="16" cy="21" r="3" fill="black" stroke="none"/></mask>
+    <mask id="loom-right"><path fill="white" stroke="none" d="M0 0h32v32H0z"/><circle cx="16" cy="11" r="3" fill="black" stroke="none"/></mask>
+  </defs>
+  <circle cx="11" cy="16" r="7" mask="url(#loom-left)"/>
+  <circle cx="21" cy="16" r="7" mask="url(#loom-right)"/>
+</svg>
