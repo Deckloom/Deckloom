@@ -222,6 +222,22 @@ A single video with text gets the full slide width, with a small margin. Its tit
 
 In the sidebar, **Video autoplay** offers **Off**, **With sound**, and **Muted** for native video files. It starts the first visible video on the active slide and pauses it when you leave. The browser may require a click for playback with sound. Use the player controls in that case. The setting is remembered locally and included in talk setups and exports.
 
+## Side by side in Markdown
+
+Put `<!-- column -->` on its own line with one blank line on each side.
+
+```markdown
+## 5 minutes
+Show the idea.
+
+<!-- column -->
+
+## 30 minutes
+Try it together.
+```
+
+Swap the blocks to switch sides. Add another separator for a third column. Each column accepts text, lists, images, videos and fragments. Columns wrap or stack in source order when space is tight. No slide class is required.
+
 ## Media-only slides
 
 ![Choose how videos start](docs/playback.gif)
