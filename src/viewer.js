@@ -353,13 +353,14 @@ function parseChapter(source,options,resolve,doc=document){
     const body=doc.createElement('div');
     body.className='content';
     body.innerHTML=marked.parse(fenced.restore(markdown.trim()));
+    groupColumns(body);
     const walk=document.createTreeWalker(body,NodeFilter.SHOW_COMMENT);
     for(let n; (n=walk.nextNode());){
       const m=n.data.match(/^\s*\.element:\s*([\s\S]*)/);
       if(!m)continue;
       // A trailing inline directive belongs to its containing paragraph/list item.
       const parent=n.parentElement;
-      const target=parent!==body && parent.textContent.trim()?parent:n.nextElementSibling || n.previousElementSibling;
+      const target=parent!==body && !parent.matches('.deck-column') && parent.textContent.trim()?parent:n.nextElementSibling || n.previousElementSibling;
       const a=readDirective('element',m[1],'<!--'+n.data+'-->');
       if(target && a['data-fragment-index']!=null)target.dataset.fragmentIndex=a['data-fragment-index'];
       if(target && a['data-id'])target.dataset.id=a['data-id'];
@@ -394,6 +395,25 @@ function parseChapter(source,options,resolve,doc=document){
     slides.push({miniChapter:part.miniChapter,start,raw,body,settings,directiveWarnings,resolve,notes:fenced.restore(notes).trim(),title,bookmarkTitle});
   }
   return {css,slides,name,cover};
+}
+// Group only top-level Markdown comments. Examples inside code stay literal.
+function groupColumns(body){
+  const groups=[[]];
+  for(const node of body.childNodes){
+    if(node.nodeType===Node.COMMENT_NODE && /^\s*column\s*$/i.test(node.data))groups.push([]);
+    else groups.at(-1).push(node);
+  }
+  if(groups.length===1)return;
+  const columns=groups.filter(nodes=>nodes.some(node=>node.nodeType===Node.ELEMENT_NODE ||
+    (node.nodeType===Node.TEXT_NODE && node.textContent.trim())));
+  if(columns.length<2)return;
+  body.classList.add('deck-columns');
+  body.replaceChildren(...columns.map(nodes=>{
+    const col=body.ownerDocument.createElement('div');
+    col.className='deck-column';
+    col.append(...nodes);
+    return col;
+  }));
 }
 function mediaOnlyLayout(card,body){
   const media=body.querySelectorAll('img,video,iframe');
@@ -438,11 +458,13 @@ function renderCard(p,i){
   for(const video of p.body.querySelectorAll('video')){
     video.autoplay=false;video.controls=true;video.playsInline=true;
   }
-  mediaOnlyLayout(card,p.body);
-  if(media.length===1 && media[0].matches('video') && !card.classList.contains('media-only')){
+  const columns=p.body.classList.contains('deck-columns');
+  if(columns)card.classList.add('has-columns');
+  else mediaOnlyLayout(card,p.body);
+  if(!columns && media.length===1 && media[0].matches('video') && !card.classList.contains('media-only')){
     card.classList.add('video-slide');
     for(let node=media[0].parentElement;node!==p.body;node=node.parentElement)node.classList.add('video-stack');
-  }else if(media.length===1 && p.body.querySelector('h1,h2,h3,h4,h5,h6') && p.body.children.length<=6){
+  }else if(!columns && media.length===1 && p.body.querySelector('h1,h2,h3,h4,h5,h6') && p.body.children.length<=6){
     let block=media[0];
     while(block.parentElement!==p.body)block=block.parentElement;
     if(block.matches('img,video,figure') || !block.textContent.trim()){
