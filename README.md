@@ -466,3 +466,8 @@ Deckloom is free software under the [GNU General Public License, version 3 only]
 Your own slides, notes and media remain yours. If you share an HTML presentation containing Deckloom, the license still applies to the included software.
 
 The bundled [Marked parser](src/vendor/marked-LICENSE.md) retains its own license notices.
+
+
+## Coming in v.0.24
+
+The Library fits your presentations to the window. When no cover or opening image is available, Deckloom assigns a muted silhouette from 10 animals, 10 everyday objects and 10 plants. Reordering keeps the same placeholders.
