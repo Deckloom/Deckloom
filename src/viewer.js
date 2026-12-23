@@ -36,12 +36,17 @@ const themeIcons={Parchment:'📜',Midnight:'🌙',Forest:'🌿',Blueprint:'📐
 const fontChoices={sans:'system-ui,sans-serif',serif:'Georgia,serif',mono:'monospace'};
 const textAlignments=['left','center','right'];
 let typography={};
+const paddingLimit=unit=>unit==='px'?240:20;
+function validPadding(value,unit){
+  return ['%','px'].includes(unit) && Number.isFinite(value) && value>=0 && value<=paddingLimit(unit);
+}
 function validateTypography(styles){
   if(!styles || typeof styles!=='object' || Array.isArray(styles))throw Error('Invalid theme typography.');
   for(const [name,v] of Object.entries(styles)){
     if(!Object.hasOwn(themes,name) || !v || !['default',...Object.keys(fontChoices)].includes(v.font) ||
        !['default','600','700','900'].includes(v.weight) || !['default','underline','glow'].includes(v.effect) ||
        (v.image!=null && (typeof v.image!=='string' || !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(v.image))) ||
+       (v.padding!=null && !validPadding(v.padding,v.paddingUnit)) ||
        (v.align!=null && v.align!=='default' && !textAlignments.includes(v.align)) ||
        (v.background!=null && !/^#[0-9a-f]{6}$/i.test(v.background)) ||
        (v.color!==null && !/^#[0-9a-f]{6}$/i.test(v.color)))throw Error('Invalid theme typography.');
@@ -60,6 +65,9 @@ function bindAlignment(group,choose){
 function editTypography(){
   const name=$('theme').value,style=typography[name];
   showAlignment($('theme-align'),style?.align ?? 'default');
+  $('padding-unit').value=style?.paddingUnit==='px'?'px':'%';
+  $('media-padding').max=paddingLimit($('padding-unit').value);
+  $('media-padding').value=style?.padding ?? 3.5;
   $('slide-font').value=style?.font ?? 'default';$('bold-weight').value=style?.weight ?? 'default';
   $('bold-effect').value=style?.effect ?? 'default';
   const accent=themes[name][2];
@@ -70,6 +78,25 @@ function editTypography(){
   $('clear-theme-image').disabled=!style?.image;
   paintTheme(name);
 }
+function updatePadding(){
+  const name=$('theme').value,unit=$('padding-unit').value,amount=$('media-padding').valueAsNumber;
+  if(!validPadding(amount,unit))return;
+  const style=typography[name] ??= {font:'default',weight:'default',effect:'default',color:null};
+  style.padding=amount;style.paddingUnit=unit;
+  paintTheme(name);
+}
+$('media-padding').oninput=updatePadding;
+$('media-padding').onchange=()=>{
+  const field=$('media-padding');
+  if(!field.value || !field.validity.valid)editTypography();
+};
+$('padding-unit').oninput=()=>{
+  const field=$('media-padding'),unit=$('padding-unit').value;
+  const scale=Math.min(innerWidth,innerHeight)/100;
+  field.max=paddingLimit(unit);
+  field.value=Math.min(Number(field.max),Math.round(Number(field.value)*(unit==='px'?scale:10/scale))/(unit==='px'?1:10));
+  updatePadding();
+};
 for(const id of ['theme-align','slide-font','bold-weight','bold-effect','bold-color','slide-background']){
   $(id).oninput=()=>{
     const name=$('theme').value;
@@ -86,8 +113,8 @@ $('reset-background').onclick=()=>{
 };
 $('reset-type').onclick=()=>{
   const name=$('theme').value,background=typography[name]?.background;
-  const image=typography[name]?.image;
-  if(background || image)typography[name]={background,image,font:'default',weight:'default',effect:'default',color:null};
+  const {image,padding,paddingUnit}=typography[name] || {};
+  if(background || image || padding!=null)typography[name]={background,image,padding,paddingUnit,font:'default',weight:'default',effect:'default',color:null};
   else delete typography[name];
   editTypography();
 };
@@ -132,7 +159,9 @@ function paintTheme(name){
   ['surface','ink','accent','panel','display'].forEach((key,i)=>document.documentElement.style.setProperty('--'+key,values[i]));
   const root=document.documentElement,style=typography[name];
   root.style.colorScheme=luminance(values[0])<luminance(values[1])?'dark':'light';
-  root.toggleAttribute('data-theme-align',textAlignments.includes(style?.align));
+  if(textAlignments.includes(style?.align))root.dataset.themeAlign=style.align;
+  else root.removeAttribute('data-theme-align');
+  root.style.setProperty('--media-padding',style?.padding!=null?style.padding+(style.paddingUnit==='px'?'px':'vmin'):'');
   root.style.setProperty('--theme-align',textAlignments.includes(style?.align)?style.align:'');
   root.toggleAttribute('data-font',!!fontChoices[style?.font]);
   root.style.setProperty('--custom-font',fontChoices[style?.font] || '');
@@ -442,18 +471,19 @@ function renderCard(p,i){
   const card=doc.createElement('article');card.className='card';card.hidden=true;
   card.id='page-'+(i+1);p.card=card;bindSlideMenu(card,p);
   const a=p.settings;
+  if(Object.hasOwn(turnDuration,a['data-typewriter-speed']))card.dataset.typewriterSpeed=a['data-typewriter-speed'];
   if(textAlignments.includes(a['data-text-align']))card.dataset.textAlign=a['data-text-align'];
   if(a.class?.trim())card.classList.add(...a.class.trim().split(/\s+/));
   const bg=a['data-background-image'] || a['data-background'];
   if(a['data-background-color'])card.style.backgroundColor=a['data-background-color'];
   if(bg && CSS.supports('color',bg))card.style.backgroundColor=bg;
   else if(bg){
-    if(a['data-text-feather']!==undefined)setFeather(card,a['data-text-feather']);
     card.classList.add('photo');card.style.setProperty('--photo','url('+JSON.stringify(p.resolve(bg))+')');
     const opacity=Number(a['data-background-opacity']??1);
     card.style.setProperty('--veil','rgba(12,21,30,'+(1-Math.max(0,Math.min(1,opacity)))+')');
     card.style.setProperty('--size',a['data-background-size'] || 'cover');
   }
+  if(a['data-text-feather']!==undefined)setFeather(card,a['data-text-feather']);
   const media=p.body.querySelectorAll('img,video');
   for(const video of p.body.querySelectorAll('video')){
     video.autoplay=false;video.controls=true;video.playsInline=true;
@@ -500,14 +530,15 @@ function syncEditor(){
     $('source-text').value=sourceDrafts.get(name) ?? file?.text ?? '';
     $('source-text').setSelectionRange(page?.start ?? 0,page?.start ?? 0);
     $('source-text').disabled=!file;$('save-source').disabled=!file;
-    $('source-file').textContent=name || 'No visible chapter';
+    $('source-file').textContent=file?.playlist || name || 'No visible chapter';
     editingFile=name;
     sharedUsage(name);
   }
   updateDirtyIndicator(activeFiles.find(f=>f.name===name));
   syncSourcePosition(page);
-  $('write-source').disabled=!page || !window.showOpenFilePicker || writingSource;
-  $('write-source').title=window.showOpenFilePicker?'Write this chapter to disk':'Direct file saving requires a browser with local file access, such as Chrome or Edge';
+  const inline=collection?.playlists?.has(collection.current) && activeFiles.find(f=>f.name===name)?.playlist;
+  $('write-source').disabled=!page || (inline?!collection.directory:!window.showOpenFilePicker) || writingSource;
+  $('write-source').title=inline?'Save the whole Markdown playlist':window.showOpenFilePicker?'Write this chapter to disk':'Direct file saving requires a browser with local file access, such as Chrome or Edge';
   $('source-status').textContent=sourceMessages.get(name) || page?.directiveWarnings?.[0] || 'Edits update the preview. Save or download to keep your chapter.';
 }
 $('edit-source').onclick=()=>{
@@ -544,7 +575,7 @@ function updateSource(name){
     }
     const replacement=new Map();
     for(const {chapter,parsed,slides,inputOptions,outputOptions} of updates){
-      Object.assign(chapter,{cover:parsed.cover,name:parsed.name || chapter.file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' '),css:parsed.css,inputOptions,outputOptions});
+      Object.assign(chapter,{cover:parsed.cover,name:parsed.name || (activeFiles.find(f=>f.name===chapter.file)?.playlist?inlineLabel(slides[0].raw || text):null) || chapter.file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' '),css:parsed.css,inputOptions,outputOptions});
       const old=allPages.filter(p=>p.chapter===chapter);
       old.forEach(p=>{p.card.querySelectorAll('audio,video').forEach(m=>m.pause());p.card.remove()});
       slides.forEach((p,i)=>{renderCard(p,i);p.step=Math.min(old[i]?.step || 0,p.fragments.length)});
@@ -581,6 +612,7 @@ $('source-text').onblur=()=>updateSource(editingFile);
 $('save-source').onclick=()=>{
   const file=activeFiles.find(f=>f.name===editingFile);
   if(!file)return;
+  if(file.playlist && collection?.playlists?.has(collection.current))return saveInlinePlaylist(true);
   const url=URL.createObjectURL(new Blob([sourceDrafts.get(file.name) ?? file.text],{type:'text/markdown;charset=utf-8'}));
   const link=document.createElement('a');link.href=url;link.download=file.name.split('/').pop();
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -912,7 +944,7 @@ function loadDeck(files,title,resolve,identity=title,format){
     const parsed=parseChapter(file.text,opts,chapterResolver(file.name,resolve));
     chapter.outputOptions={...opts};chapter.css=parsed.css;chapter.cover=parsed.cover;
     if(!parsed.slides.length)continue;
-    chapter.name=parsed.name || chapter.name;
+    chapter.name=parsed.name || (file.playlist?inlineLabel(file.text):chapter.name);
     styles.push(parsed.css);groups.push(chapter);
     const occurrences=new Map();
     for(const slide of parsed.slides){
@@ -923,7 +955,7 @@ function loadDeck(files,title,resolve,identity=title,format){
     }
     chapter.end=list.length;
   }
-  if(!list.length)throw Error('No slides found. Choose a folder with Markdown files at its top level.');
+  if(!list.length)throw Error('No slides found. Choose a folder with Markdown files in it or its subfolders.');
   activeBreaks=next;
   setDeckControls(true);$('viewport').setAttribute('aria-label','Slides');
   finishRun();
@@ -1785,6 +1817,11 @@ function animateText(elements,effect,duration){
 }
 function animateElements(elements,effect,duration){
   if(effect==='off' || !duration || reducedMotion.matches)return;
+  if(effect==='typewriter'){
+    const speed=elements[0]?.closest('.card')?.dataset.typewriterSpeed;
+    if(Object.hasOwn(turnDuration,speed))duration=turnDuration[speed];
+    if(!duration)return;
+  }
   if(effect==='flow' || effect==='typewriter')return animateText(elements,effect,duration);
   let directions=[];
   elements.forEach((el,i)=>{
@@ -2069,11 +2106,14 @@ function chapterPreview(page){
 function mapPreview(page){
   const preview=document.createElement('span');preview.className='map-preview';preview.setAttribute('aria-hidden','true');
   if(page.card.dataset.textAlign)preview.dataset.textAlign=page.card.dataset.textAlign;
+  if(page.card.hasAttribute('data-feather')){
+    preview.dataset.feather='';
+    preview.style.setProperty('--text-feather',page.card.style.getPropertyValue('--text-feather'));
+  }
   if(page.card.classList.contains('photo')){
-    preview.toggleAttribute('data-feather',page.card.hasAttribute('data-feather'));
     preview.classList.add('photo');preview.classList.toggle('pixel-background',page.card.classList.contains('pixel-background'));
     preview.classList.toggle('glow-slide',page.card.classList.contains('glow-slide'));
-    for(const key of ['--photo','--veil','--size','--text-feather'])preview.style.setProperty(key,page.card.style.getPropertyValue(key));
+    for(const key of ['--photo','--veil','--size'])preview.style.setProperty(key,page.card.style.getPropertyValue(key));
   }
   preview.style.backgroundColor=page.card.style.backgroundColor;
   const picture=page.body.querySelector('img,video[poster]');
@@ -2584,18 +2624,19 @@ document.addEventListener('keydown',e=>{
   }
   const dialog=document.querySelector('dialog[open]');
   if(dialog){
-    if(dialog===$('map') && key==='o'){e.preventDefault();if(!e.repeat)dialog.close()}
+    if(dialog===$('map') && key==='m'){e.preventDefault();if(!e.repeat)dialog.close()}
     return;
   }
   if(e.key==='Escape' && (!chapterStrip.nav.hidden || !slideStrip.nav.hidden)){closeStrip(chapterStrip);closeStrip(slideStrip);return}
   if(e.key==='Escape' && document.body.classList.contains('presenting')){presentationView(false);return}
-  const actions={o:'overview',p:'presentation-mode',b:'bookmark',s:reading?'present':'read',m:'edit-source'};
+  if(!$('welcome').hidden)return;
+  const actions={m:'overview',f:'presentation-mode',p:'presentation-mode',b:'bookmark',s:reading?'present':'read',e:'edit-source'};
   if(Object.hasOwn(actions,key)){
     const button=$(actions[key]);
     if(button.disabled)return;
     e.preventDefault();
     if(e.repeat)return;
-    if(key==='m' && document.body.classList.contains('presenting'))presentationView(false);
+    if(key==='e' && document.body.classList.contains('presenting'))presentationView(false);
     button.click();return;
   }
   if(e.code==='Space' && e.target.closest('button,a') && e.target!==$('next') && e.target!==$('prev'))return;
@@ -2641,9 +2682,10 @@ function downloadSettings(filename,marker,title,data){
 }
 function exportSetup(){downloadSettings('deckloom-setup.md',setupMarker,'Deckloom setup',captureSetup())}
 function exportIndex(){
+  if(collection?.playlists?.has(collection.current))return saveInlinePlaylist(true);
   const talks=new Map(collection?.indexes);
   talks.set(collection?.hasManifest?collection.current:'',captureSetup());
-  downloadSettings(indexName,indexMarker,'Deckloom folder index',{version:1,talks:[...talks],designs:collection?.designs,active:collection?.current});
+  downloadSettings(indexName,indexMarker,'Deckloom folder index',legacyIndexData(collection,collection?.current,talks));
   setupMessage('Place '+indexName+' in the folder you open with Deckloom.');
 };
 function settingsJson(text,marker){
@@ -2791,7 +2833,11 @@ function showTalk(library,name,remember=true){
     loadDeck(files,name,resolve,hasManifest?JSON.stringify([root,name]):root,format);
   }catch(err){fresh.forEach(u=>URL.revokeObjectURL(u));throw err}
   assetFiles=library.embedded?null:references;blobs.forEach(u=>URL.revokeObjectURL(u));blobs=fresh;
+  refreshButton.hidden=!!library.embedded;
   collection=library;library.current=name;sharedUsage(editingFile);
+  const playlist=library.playlists?.get(name);
+  $('export-index').lastChild.textContent=playlist?'Download playlist':'Export index';
+  $('export-index').title=playlist?'Download the current presentation as a Markdown playlist':'Download deckloom-index.md';
   $('talk-choice').replaceChildren(...Array.from(lists.keys(),title=>new Option(title,title)));
   $('book').hidden=hasManifest;
   $('talk-choice').value=name;$('talk-picker').hidden=!hasManifest;$('error').hidden=true;
@@ -2806,19 +2852,141 @@ $('talk-choice').onchange=e=>{
     e.target.value=collection.current;$('error').textContent=err.message;$('error').hidden=false;
   }
 };
-$('open').onclick=()=>$('folder').click();
-$('welcome-open').onclick=()=>$('folder').click();
-$('welcome-folder').onchange=$('folder').onchange=e=>{
+const refreshButton=$('refresh-content');
+function checkRefresh(lib){
+  if(lib!==collection || lib.embedded)throw Error('Open a local presentation folder first.');
+  if(writingSource || sourceDrafts.size)throw Error('Finish your Markdown edit before refreshing.');
+  const files=new Map(lib.sources);
+  for(const file of activeFiles)files.set(file.name,file);
+  for(const file of files.values()){
+    const saved=savedSource.get(file);
+    if(saved && saved.text!==file.text)throw Error('Save '+file.name+' before refreshing. Your edits are still open.');
+  }
+}
+function discoverChapters(paths){
+  const files=[];
+  for(const path of paths.keys()){
+    const parts=path.split('/'),file=parts.pop().toLowerCase();
+    if(playlistPath(path) || !file.endsWith('.md') || [indexName,legacyIndexName].includes(file))continue;
+    if(parts.some(part=>part.startsWith('.') || part==='node_modules'))continue;
+    files.push(path);
+  }
+  const compare=new Intl.Collator(undefined,{numeric:true}).compare;
+  return files.sort((a,b)=>{
+    const x=a.split('/'),y=b.split('/');
+    for(let i=0;;i++){
+      const left=i===x.length-1,right=i===y.length-1;
+      if(left!==right)return left?-1:1;
+      if(left || x[i]!==y[i])return compare(x[i],y[i]) || (x[i]<y[i]?-1:x[i]>y[i]?1:0);
+    }
+  });
+}
+async function refreshContent(lib,root,paths,directory,id){
+  if(root!==lib.root)throw Error('Select the original folder, '+lib.root+', to refresh.');
+  const name=lib.current;
+  const sources=new Map(lib.sources);
+  // Refresh the existing library without changing the saved presentation lists.
+  for(const file of lib.lists.get(name)){
+    if(!sources.get(file)?.playlist && !paths.has(file))throw Error('Missing '+file+'. The presentation was left unchanged.');
+  }
+  await Promise.all([...new Set([...discoverChapters(paths),...sources.keys()])].map(async file=>{
+    if(sources.get(file)?.playlist)return;
+    if(paths.has(file))sources.set(file,{name:file,text:await paths.get(file).text()});
+    else sources.delete(file);
+  }));
+  if(id!==importId || collection!==lib || name!==lib.current)return;
+  checkRefresh(lib);
+  const old=pages[index],offset=old?index-old.chapter.start:0;
+  const indexes=new Map(lib.indexes);
+  indexes.set(lib.hasManifest?name:'',captureSetup());
+  // Keep the index conflict check tied to the version originally opened.
+  const originalIndex=lib.paths.get(indexName);
+  if(originalIndex)paths.set(indexName,originalIndex);
+  else paths.delete(indexName);
+  const next={...lib,paths,sources,indexes,directory,lists:new Map(lib.lists),playlists:new Map(lib.playlists)};
+  for(const [title,oldEntry] of next.playlists){
+    const raw=await paths.get(oldEntry.path)?.text();
+    if(raw==null || raw===oldEntry.original)continue;
+    const entry=readPlaylist(oldEntry.path,raw);
+    if(entry.name!==title)throw Error('Reopen the folder to load renamed playlists.');
+    for(const f of oldEntry.inline)sources.delete(f.name);
+    registerPlaylist(next,entry);
+  }
+  if(id!==importId || collection!==lib || name!==lib.current)return;
+  checkRefresh(lib);
+  showTalk(next,name,false);
+  if(old && pages[index]?.markId!==old.markId){
+    const chapter=chapters.find(c=>c.file===old.chapter.file);
+    if(chapter && !chapter.excluded)jump(Math.min(chapter.start+offset,chapter.end-1),false,old.step);
+  }
+  setupMessage('Refreshed from '+root+'.');
+}
+async function readFolder(directory,lib=null){
+  const paths=new Map(),entries=[],id=++importId;
+  async function visit(folder,prefix){
+    for await(const entry of folder.values()){
+      if(id!==importId)return;
+      const key=prefix+entry.name;
+      if(entry.kind==='directory'){
+        if(!['.git','.hg','.svn'].includes(entry.name))await visit(entry,key+'/');
+      }else entries.push([key,entry]);
+    }
+  }
+  await visit(directory,'');
+  for(let i=0;i<entries.length;i+=32){
+    if(id!==importId)return;
+    const batch=await Promise.all(entries.slice(i,i+32).map(async ([key,entry])=>[key,await entry.getFile()]));
+    for(const [key,file] of batch)paths.set(key,file);
+  }
+  if(id!==importId)return;
+  if(lib)await refreshContent(lib,directory.name,paths,directory,id);
+  else await openPresentationFolder(directory.name,paths,id,directory);
+}
+async function chooseFolder(lib=null){
+  const fallback=lib?$('refresh-folder'):$('folder');
+  if(!window.showDirectoryPicker){fallback.click();return}
+  let directory;
+  try{
+    directory=await window.showDirectoryPicker({id:'deckloom-presentations',mode:'read'});
+  }catch(err){
+    if(err.name!=='AbortError')fallback.click();
+    return;
+  }
+  await readFolder(directory,lib);
+}
+$('open').onclick=$('welcome-open').onclick=()=>chooseFolder().catch(folderError);
+refreshButton.onclick=async()=>{
+  const lib=collection;
+  try{
+    checkRefresh(lib);
+    refreshButton.disabled=true;
+    if(!lib.directory){await chooseFolder(lib);return}
+    if(await lib.directory.requestPermission({mode:'read'})!=='granted'){
+      setupMessage('Allow folder access to refresh your slides.');return;
+    }
+    await readFolder(lib.directory,lib);
+  }catch(err){setupMessage(err.message)}
+  finally{refreshButton.disabled=false}
+};
+let droppedDirectory;
+$('refresh-folder').onchange=$('welcome-folder').onchange=$('folder').onchange=async e=>{
   const selected=[...e.target.files];e.target.value='';if(!selected.length)return;
   const root=selected[0].webkitRelativePath.split('/')[0];
   const paths=new Map(selected.map(f=>[f.webkitRelativePath.slice(root.length+1),f]));
-  openPresentationFolder(root,paths,++importId);
+  const id=++importId;
+  if(e.target===$('refresh-folder')){
+    try{await refreshContent(collection,root,paths,null,id)}catch(err){setupMessage(err.message)}
+    return;
+  }
+  const handle=e.target===$('welcome-folder')?await droppedDirectory:null;
+  droppedDirectory=null;
+  if(id===importId)openPresentationFolder(root,paths,id,handle?.kind==='directory' && handle.name===root?handle:null);
 };
 function folderError(err){
   if(!$('welcome').hidden)$('welcome-status').textContent=err.message;
   else {$('error').textContent=err.message;$('error').hidden=false}
 }
-async function openPresentationFolder(root,paths,id){
+async function openPresentationFolder(root,paths,id,directory=null){
   try{
     const manifest=paths.get('chapterbook.json');
     let designs,active,indexes=new Map(),indexError='';
@@ -2826,11 +2994,9 @@ async function openPresentationFolder(root,paths,id){
     if(indexFile){
       try{const index=readIndex(await indexFile.text());indexes=new Map(index.talks);designs=index.designs;active=index.active}catch(err){indexError='Folder index skipped. '+err.message}
     }
-    // Read every root chapter, including files added after a presentation was saved.
-    const rootChapters=[...paths.keys()].filter(path=>!path.includes('/') && /\.md$/i.test(path) && ![indexName,legacyIndexName].includes(path))
-      .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    const lists=manifest?presentationLists(await manifest.text(),paths,!!indexFile&&!indexError):new Map([[root,rootChapters]]);
-    const names=new Set(rootChapters);
+    const chapterFiles=discoverChapters(paths);
+    const lists=manifest?presentationLists(await manifest.text(),paths,!!indexFile&&!indexError):new Map([[root,chapterFiles]]);
+    const names=new Set(chapterFiles);
     for(const files of lists.values())for(const path of files)if(paths.has(path))names.add(path);
     if(!designs && !manifest && indexes.size && !indexes.has('')){
       designs=[...indexes].map(([name,setup])=>[name,setup?.chapters]);
@@ -2840,12 +3006,14 @@ async function openPresentationFolder(root,paths,id){
     }
     const sources=new Map(await Promise.all([...names].map(async name=>[name,{name,text:await paths.get(name).text()}])));
     if(id!==importId)return;
-    if(!manifest)lists.set(root,rootChapters.filter(path=>!isSetup(sources.get(path).text)));
-    const library={root,paths,lists,sources,indexes,hasManifest:!!manifest,savedActive:active};
+    if(!manifest)lists.set(root,chapterFiles.filter(path=>!isSetup(sources.get(path).text)));
+    const library={root,paths,lists,sources,directory,indexes,hasManifest:!!manifest,savedActive:active};
     loadDesigns(library,designs);
     if(designs?.length&&!library.designs)throw Error('Invalid presentation list in the folder index. Check the names and Markdown file paths.');
+    await loadPlaylists(library);
+    if(id!==importId)return;
     library.active=library.lists.has(active)?active:library.lists.keys().next().value;
-    if(indexFile && !indexError && (library.designs || [...indexes.values()].some(s=>s?.chapters?.length))){
+    if(library.playlists.size || library.playlistWarning || indexFile && !indexError && (library.designs || [...indexes.values()].some(s=>s?.chapters?.length))){
       endTour(false);openLibrary(library);return;
     }
     showTalk(library,library.active);
@@ -2861,6 +3029,9 @@ welcome.ondragenter=e=>{if(e.dataTransfer.types.includes('Files'))welcome.classL
 welcome.ondragleave=e=>{if(!welcome.contains(e.relatedTarget))welcome.classList.remove('drag-over')};
 welcome.ondrop=e=>{
   welcome.classList.remove('drag-over');
+  const item=e.dataTransfer.items[0];
+  droppedDirectory=e.target===$('welcome-folder') && item?.getAsFileSystemHandle
+    ?item.getAsFileSystemHandle().catch(()=>null):null;
   if(e.target!==$('welcome-folder')){
     e.preventDefault();$('welcome-status').textContent='Drop your folder inside the marked area.';
   }
@@ -2960,13 +3131,14 @@ function installSpeakerSettings(doc){
   function sync(){
     for(const [source,control] of fields){
       control.disabled=source.disabled;
+      if(source.id==='media-padding')control.max=source.max;
       if(control.classList.contains('alignment-buttons'))showAlignment(control,source.dataset.value);
       else if(control.type==='checkbox')control.checked=source.checked;
       else if(!['file','button','submit'].includes(control.type))control.value=source.value;
     }
   }
   const groups=[
-    ['Appearance',[['theme','Theme'],['slide-font','Slide font'],['theme-align','Text alignment'],['bold-weight','Bold weight'],['bold-effect','Bold effect'],['bold-color','Bold color'],['slide-background','Slide background'],['reset-background'],['theme-image','Default background image'],['clear-theme-image'],['reset-type']]],
+    ['Appearance',[['theme','Theme'],['slide-font','Slide font'],['theme-align','Text alignment'],['media-padding','Media padding'],['padding-unit','Padding unit'],['bold-weight','Bold weight'],['bold-effect','Bold effect'],['bold-color','Bold color'],['slide-background','Slide background'],['reset-background'],['theme-image','Default background image'],['clear-theme-image'],['reset-type']]],
     ['Playback',[['video-autoplay','Video autoplay'],['main-transition','Main chapter transition'],['main-elements','Main chapter entrance'],['sub-elements','Subchapter entrance'],['element-transition','Slide entrance'],['fragment-transition','Fragment reveal'],['main-speed','Main chapter speed'],['sub-speed','Subchapter speed'],['slide-speed','Ordinary slide speed'],['fragment-speed','Fragment speed']]],
     ['Progress display',[['counter-mode','Slide counter'],['show-progress','Show progress bar'],['present-progress','Also show in presentation view']]]
   ];
@@ -3171,8 +3343,17 @@ function embeddedLibrary(){
   return {embedded:true,root,current:root,paths:new Map(),sources:new Map(activeFiles.map(f=>[f.name,f])),
     lists:new Map([[root,activeFiles.map(f=>f.name)]]),indexes:new Map(),hasManifest:false};
 }
-async function saveLibraryIndex(lib,next,name){
-  const data={version:1,active:name,designs:next.designs,talks:[...next.indexes]};
+async function saveLibraryIndex(lib,next,name,separate=false){
+  if(separate || lib.playlists?.has(name)){
+    const entry=playlistMarkdown(lib,name,next.indexes.get(name),next.sources);
+    const message=await writePlaylist(lib,entry);
+    next.sources=new Map(next.sources);next.playlists=new Map(lib.playlists);
+    for(const file of lib.playlists?.get(name)?.inline || [])next.sources.delete(file.name);
+    for(const [id,file] of next.sources)if(file.playlist==='draft')next.sources.delete(id);
+    registerPlaylist(next,entry);
+    return message;
+  }
+  const data=legacyIndexData(next,name,next.indexes);
   let message;
   let handle=lib.indexHandle;
   if(!handle && window.showSaveFilePicker){
@@ -3195,6 +3376,9 @@ async function saveLibraryIndex(lib,next,name){
   return message;
 }
 $('versions').onclick=()=>{
+  const isPlaylist=!!collection?.playlists?.has(collection.current);
+  $('copy-playlist').checked=isPlaylist;
+  $('copy-playlist').disabled=isPlaylist || !!collection?.embedded;
   $('presentation-name').value=($('book').textContent || 'Presentation')+' copy';
   $('version-message').textContent='';$('version-dialog').showModal();$('presentation-name').select();
 };
@@ -3208,11 +3392,11 @@ $('save-named').onsubmit=async e=>{
   if(!indexes.has(lib.current))indexes.set(lib.current,indexes.get('') || setup);
   indexes.delete('');lists.set(name,[...setup.chapters]);indexes.set(name,{...setup,cover:''});
   const designs=[...lists];
-  const next={...lib,lists,indexes,designs,hasManifest:true};
+  const next={...lib,lists,indexes,designs,hasManifest:true,sources:new Map(lib.sources)};
   button.disabled=true;
   try{
-    const message=await saveLibraryIndex(lib,next,name);
     for(const file of activeFiles)next.sources.set(file.name,file);
+    const message=await saveLibraryIndex(lib,next,name,$('copy-playlist').checked);
     showTalk(next,name,false);$('version-dialog').close();setupMessage(message);
   }catch(err){status.textContent=err.name==='AbortError'?'Save canceled.':err.message}finally{button.disabled=false}
 };
@@ -3419,7 +3603,8 @@ $('use-background').onclick=()=>{
 function setFeather(card,value){
   card.dataset.feather='';
   const n=Math.max(0,Math.min(24,Number(value)||0));
-  card.style.setProperty('--text-feather',n?'0 0 '+n+'px #000, 0 1px '+Math.max(1,n/3)+'px #000':'none');
+  const color=card.classList.contains('photo')?'#000':'color-mix(in srgb, currentColor 32%, transparent)';
+  card.style.setProperty('--text-feather',n?'0 0 '+n+'px '+color+', 0 1px '+Math.max(1,n/3)+'px '+color:'none');
 }
 $('text-feather').oninput=e=>{setFeather(pages[index].card,e.target.value);$('feather-value').textContent=e.target.value+' px'};
 $('text-feather').onchange=e=>editBackground({'data-text-feather':e.target.value});
@@ -3736,6 +3921,7 @@ $('new-chapter-form').onsubmit=async event=>{
 };
 async function saveChapter(){
   const file=activeFiles.find(f=>f.name===editingFile);
+  if(file?.playlist && collection?.playlists?.has(collection.current))return saveInlinePlaylist(false);
   if(!file || writingSource || !window.showOpenFilePicker)return;
   const library=collection?.embedded?null:collection,name=file.name,text=sourceDrafts.get(name) ?? file.text;
   const baseline=savedSource.get(file) || {text:file.text};
@@ -3840,9 +4026,9 @@ const hints={
   'show-progress':'Show a bar indicating your position among visible slides.',
   'present-progress':'Include your selected counter and bar in presentation and audience views.',
   'restart-tour':'Replay the introduction to folders, chapters and Map.',
-  'edit-source':'Edit the Markdown chapter beside its live slide preview (M).',
+  'edit-source':'Edit the Markdown chapter beside its live slide preview (E).',
   'slide-details':'View notes and adjust or restore this slide’s background image.',
-  overview:'Explore chapter covers, search slides, and zoom around the map (O).',
+  overview:'Explore chapter covers, search slides, and zoom around the map (M).',
   present:'Show one slide at a time and reveal fragments as you advance.',
   read:'Read all visible slides and their fragments in a continuous scroll.',
   'write-source':'Save the edited Markdown directly to a chapter file in a supported browser.',
@@ -3851,7 +4037,7 @@ const hints={
   'restore-image':'Put the background image back into the slide as an ordinary image.',
   'background-fit':'Fill the slide or keep the whole background image visible.',
   'background-dim':'Darken the background so text is easier to read.',
-  'text-feather':'Adjust the shadow around text on a background image.',
+  'text-feather':'Adjust the shadow around text on this slide.',
   'prev':'Go back one reveal step or slide.','next':'Reveal the next fragment or advance one slide.',
   'slide-background':'Choose a solid background for ordinary slides in this theme.',
   'reset-background':'Restore this theme’s original slide background.',
@@ -3894,9 +4080,9 @@ $('organize').onclick=()=>{
   $('organize-dialog').showModal();
 };
 const workspaceCommands=[
-  ['library','Presentation library'],['overview','Chapter map','O'],['theme-picker','Settings',','],
+  ['library','Presentation library'],['overview','Chapter map','M'],['theme-picker','Settings',','],
   ['slide-details','Slide settings'],['save-menu','Save & export'],['check-talk','Media & layout check'],
-  ['edit-source','Edit Markdown','M'],['bookmark','Toggle bookmark','B'],['presentation-mode','Presentation view','P'],
+  ['edit-source','Edit Markdown','E'],['bookmark','Toggle bookmark','B'],['presentation-mode','Presentation view','F / P'],
   ['speaker','Presenter window'],['rehearse','Rehearse'],['organize','Organize chapters'],['shortcuts','Keyboard shortcuts','?']
 ];
 function commandLabel(element,label,key){
@@ -3950,6 +4136,7 @@ document.addEventListener('keydown',e=>{
   if(action){e.preventDefault();if(!e.repeat)$(action).click()}
 });
 
+/*PLAYLISTS*/
 /*LIBRARY*/
 /*TALK_TOOLS*/
 if(demo.length){

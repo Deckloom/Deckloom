@@ -42,6 +42,49 @@ The browser may call folder selection an “upload” and count all files in the
 
 Files start in natural filename order. Prefix names with numbers to set the initial order. Drag the dotted handle beside a chapter to move all its slides. Keyboard users can focus a handle and press Up or Down. The viewer remembers the order in the current browser when local storage is available, using the folder name. To carry an order to another computer, use numbered filenames.
 
+## Refresh after editing in VS Code
+
+Save your Markdown in VS Code, then click **Refresh** beside **Open folder**. Deckloom rereads chapters and media and keeps your current talk, order and slide when possible. Save any pending Deckloom edits first. Some browsers ask you to select the same folder again. Refresh also finds new chapters for the Library. Use **Open folder** for a changed index. Reloading the browser starts a new session.
+
+## Adjust media padding
+
+In **Settings → Appearance → Media padding**, choose a percentage of the shorter screen side (default 3.5%) or a pixel value. This controls the space around full-slide media and video players. Switching units converts the value for the current screen. Deckloom limits large values on small screens to keep the media visible.
+
+## Organize chapters in folders
+
+Deckloom finds Markdown chapters in the folder you open and its subfolders. In **Library → Edit current chapters**, expand a folder or search across folders. Files at each level come before subfolders, in natural order (2 before 10). Saved presentations keep their own order. New chapters are available to add.
+
+Media paths are relative to each Markdown file. For example, `Lessons/intro.md` can use `![Map](../images/map.png)`. Automatic discovery skips hidden directories, `node_modules`, Deckloom indexes and setup exports.
+
+## One Markdown playlist per presentation
+
+Open the folder containing both `presentations/` and `chapters/`. Deckloom treats each Markdown file directly inside `presentations/` as a separate talk. Existing presentations from `deckloom-index.md` can stay alongside them. Give every talk a unique name.
+
+For example, save this as `presentations/Quick math.md`.
+
+```markdown
+---
+name: Quick math
+theme: Pale Sage & Pine
+---
+
+# Welcome to math
+
+---
+
+!include chapters/Addition.md
+
+---
+
+# Any questions?
+```
+
+Use one `!include` line per shared chapter, with its path from the folder you opened. Each chapter can appear once per talk. Use `---` to separate presentation-only slides. Inline media paths are relative to the playlist, such as `../images/intro.jpg`. Included chapters retain their own media paths and slide breaks.
+
+In **Library → New presentation**, check **Separate Markdown playlist**. Use **Add a presentation-only slide** for a custom opening, transition or ending. Add shared chapters and drag the rows into order. Choose **Save playlist**. If your browser downloads the file, put it in `presentations/`. Reopen the parent folder to discover new playlists.
+
+After changing the Map, use **Library → Edit current chapters → Save playlist**. Saving an inline slide writes the whole playlist. Saving an included chapter edits the shared file for all talks. Deckloom can add a `deckloom:` line in front matter for settings, hidden chapters and bookmarks. Keep that line when editing by hand.
+
 ## Choose or build a presentation
 
 ![Switch between presentations in the Library](docs/share.gif)
@@ -50,8 +93,8 @@ Files start in natural filename order. Prefix names with numbers to set the init
 
 1. Choose **New presentation** and give it a name.
 2. Drag chapters into the list or choose **Add chapter**. Use ↑ and ↓ to reorder. Removing a chapter here leaves its Markdown file and other presentations alone. Use **Map** to change nesting.
-3. Choose **Save to index**. Save `deckloom-index.md` at the root of the folder you opened. If your browser downloads an index instead, replace the previous index there with the new one. The index stores references and settings. Save edits to the Markdown files separately.
-4. Open that folder again to choose among your presentations. The Library also finds new root-level Markdown files even if no saved presentation uses them yet.
+3. To keep all presentations in one index, uncheck **Separate Markdown playlist** and choose **Save to index**. Save `deckloom-index.md` at the root of the folder you opened. If your browser downloads an index instead, replace the previous index there with the new one. The index stores references and settings. Save edits to the Markdown files separately.
+4. Open that folder again to choose among your presentations. The Library also finds new Markdown files in subfolders too, even if no saved presentation uses them yet.
 
 Expand **Used in** to see where a chapter is shared. Saving an edit to that file updates every presentation that uses it. You can search by name, filename or optional metadata. For example, the following chapter has an estimated duration of five minutes.
 
@@ -222,6 +265,14 @@ A single video with text gets the full slide width, with a small margin. Its tit
 
 In the sidebar, **Video autoplay** offers **Off**, **With sound**, and **Muted** for native video files. It starts the first visible video on the active slide and pauses it when you leave. The browser may require a click for playback with sound. Use the player controls in that case. The setting is remembered locally and included in talk setups and exports.
 
+## Typewriter speed on one slide
+
+Add `<!-- .slide: data-typewriter-speed="fast" -->` above the slide to change its Typewriter entrance and Typewriter fragments. Use `fast`, `normal`, `slow` or `off`. Disabled animations and reduced motion still take priority.
+
+## Text feathering on one slide
+
+Use **Slide settings → Text feathering** or place `<!-- .slide: data-text-feather="8" -->` above the slide. The value controls text shadow blur from 0 to 24 pixels and works with columns, standalone images and backgrounds.
+
 ## Side by side in Markdown
 
 Put `<!-- column -->` on its own line with one blank line on each side.
@@ -266,11 +317,11 @@ Click **Edit** beside **Slides** to edit the current chapter alongside its slide
 
 | Key | Action |
 | --- | --- |
-| O | Open or close Overview |
-| P | Enter or leave Presentation view |
+| M | Open or close the chapter Map |
+| F or P | Enter or leave Presentation view |
 | S | Switch between Slides and Scroll |
 | B | Add or remove a bookmark at the current slide |
-| M | Open the Markdown editor, or close it when focus is outside the text field |
+| E | Open the Markdown editor, or close it when focus is outside the text field |
 | / | Search the presentation |
 | Space or Down | Next reveal or slide |
 | Shift+Space or Up | Previous reveal or slide |

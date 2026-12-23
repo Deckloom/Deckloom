@@ -20,14 +20,14 @@ async function test(){
       await page.goto(pathToFileURL(path.resolve(process.argv[2]||'Deckloom.html')).href);
       await page.setInputFiles('#folder',dir);
     };
-    const malformed=path.join(folder,'malformed');
+    const malformed=path.join(folder,'.malformed');
     fs.mkdirSync(malformed);
     const original=['---','name: Example','---','<!-- .slide: data-background="unclosed -->',
       '<!-- .slide: class="glow-slide" -->','# First','','','## Other',
       '<!-- .element: class="fragment -->','','Text <!-- .element: class="fragment" -->',
       '','More <!-- .element: class="  " -->'].join('\r\n');
-    write('malformed/A.md',original);
-    write('malformed/B.md','# Last');
+    write('.malformed/A.md',original);
+    write('.malformed/B.md','# Last');
     await open(malformed);
     await page.waitForFunction(()=>pages.length || document.querySelector('#welcome-status').textContent);
     assert.equal(await page.textContent('#welcome-status'),'');

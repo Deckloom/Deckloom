@@ -17,6 +17,7 @@ for slot, content in {
     'PARSER': (src / 'vendor' / 'marked.js').read_text(encoding='utf-8'),
     'DEMO': '[]; const demoAssets = {}',
     'VIEWER': (src / 'viewer.js').read_text(encoding='utf-8'),
+    'PLAYLISTS': (src / 'playlists.js').read_text(encoding='utf-8'),
     'LIBRARY': (src / 'library.js').read_text(encoding='utf-8'),
     'TALK_TOOLS': (src / 'talk-tools.js').read_text(encoding='utf-8'),
 }.items():

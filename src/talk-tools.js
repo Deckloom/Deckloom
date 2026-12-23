@@ -431,7 +431,8 @@ const exportFormats={
 };
 const saveDialog=$('save-dialog'),revealChoice=$('include-reveals');
 function reviewExport(id){
-  const spec=exportFormats[id];
+  const spec=id==='export-index' && collection?.playlists?.has(collection.current)?
+    {...exportFormats[id],description:'Markdown playlist with presentation-only slides, notes, chapter references and settings.',action:'Download playlist'}:exportFormats[id];
   const audience=!spec.private && !spec.index;
   $('export-name').textContent=$(id).textContent.trim();
   $('export-description').textContent=spec.description;
@@ -441,7 +442,7 @@ function reviewExport(id){
   const rows=[
     ['Visible slides ('+pages.length+')',!spec.index],
     ['Reveal content',!!spec.private || (audience && revealChoice.checked)],
-    ['Private speaker notes',!!spec.private],
+    ['Private speaker notes',!!spec.private || id==='export-index' && collection?.playlists?.has(collection.current)],
     ['Hidden chapters ('+chapters.filter(c=>c.excluded).length+')',!!spec.private],
     ['Chapter file list & bookmarks',!audience]
   ];

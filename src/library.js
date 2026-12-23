@@ -33,12 +33,12 @@ const openLibrary=(()=>{
     if(cache.has(id)){
       const entry=cache.get(id);Object.assign(options,entry.options);return entry;
     }
-    const source=lib.sources.get(file);
+    const source=draft?.local?.get(file) || lib.sources.get(file);
     const info={file,name:file,count:0,keywords:'',duration:0};
     try{
       if(!source || isSetup(source.text))throw Error('Missing chapter');
       const parsed=parseChapter(source.text,options,chapterResolver(file,resolve),inert);
-      info.name=parsed.name || file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' ') || file;
+      info.name=parsed.name || (source.playlist?inlineLabel(source.text):null) || file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' ') || file;
       info.count=parsed.slides.length;
       const header=source.text.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1] || '';
       const duration=Number(header.match(/^duration:[ \t]*(\d+(?:\.\d+)?)[ \t]*\r?$/mi)?.[1]);
@@ -200,20 +200,42 @@ const openLibrary=(()=>{
       draft.chapterCovers=readCovers(setup,files).chapterCovers;
       draft.format=setup.slideBreaks;
     }
+    draft.local=new Map();
+    $('lib-inline').open=false;$('lib-inline-text').value='';
     nameInput.value=draft.name;nameInput.readOnly=!!name;
     switchView();if(!name)nameInput.focus();
   }
   function switchView(){
     const editing=!!draft;
+    const separate=lib.playlists?.has(draft?.name);
+    $('playlist-choice').hidden=!editing || !!lib.embedded || !!draft?.name;
+    $('lib-playlist').checked=!!separate || (!draft?.name && !!lib.playlists?.size);
+    $('lib-playlist').onchange=()=>{
+      $('lib-inline').hidden=!$('lib-playlist').checked;
+      save.textContent=$('lib-playlist').checked?'Save playlist':'Save to index';
+    };
+    $('lib-playlist').onchange();
     $('library-title').textContent=editing?'Chapter library':'Presentation library';
     $('lib-current').textContent=lib.current?'Edit current chapters':'Browse chapters';
     $('library-back').hidden=$('lib-outline').hidden=filter.hidden=save.hidden=!editing;
     $('lib-current').hidden=$('library-new').hidden=editing;
     search.value='';filter.value='all';search.placeholder=editing?'Search chapters, files or tags…':'Find a presentation…';
-    message.textContent=editing?'Drag chapters into place or use the arrow buttons.':'Open resumes the saved slide. Present starts at the beginning.';
+    message.textContent=editing?'Drag chapters into place or use the arrow buttons.':lib.playlistWarning || 'Open resumes the saved slide. Present starts at the beginning.';
     if(editing)drawOrder();
     refresh();items.scrollTop=0;outline.scrollTop=0;$('library-body').scrollTop=0;
   }
+  let inlineId=0;
+  $('lib-inline-add').onclick=()=>{
+    const field=$('lib-inline-text'),text=field.value.trim(),parts=playlistParts(text);
+    if(parts.length!==1 || !parts[0].text){
+      message.textContent='Enter one Markdown slide without a separator or !include line.';field.focus();return;
+    }
+    const name='presentations/:draft'+(++inlineId)+'.md';
+    draft.local.set(name,{name,text,playlist:'draft'});
+    field.value='';$('lib-inline').open=false;
+    move(name);
+    message.textContent='Slide added at the end. Use the arrows or drag it to its place.';
+  };
   function move(file,target){
     if(!draft || file===target)return;
     const order=draft.order,at=order.indexOf(file);
@@ -231,7 +253,7 @@ const openLibrary=(()=>{
     draft.parents.delete(file);draft.hidden.delete(file);changed();
   }
   function changed(file){
-    message.textContent='Changes stay in this draft until you save the index.';
+    message.textContent='Changes stay in this draft until you save.';
     drawOrder();refresh();
     if(file)Array.from(outline.children).find(row=>row.file===file)?.scrollIntoView({block:'nearest'});
   }
@@ -278,8 +300,26 @@ const openLibrary=(()=>{
     });
     save.disabled=!rows.some(row=>row.count) || rows.some(row=>row.error);
   }
+  const folded=new Set();
+  function renderFolders(group,query){
+    const nodes=[...group.tiles];
+    for(const [name,child] of group.children){
+      const section=el('details','lib-folder'),heading=el('summary'),grid=el('div','lib-folder-grid');
+      heading.append(el('strong','',name),el('small','',count(child.total,'chapter')));
+      heading.title=child.path;
+      section.open=!!query || !folded.has(child.path);
+      if(!query)section.dataset.folder=child.path;
+      grid.append(...renderFolders(child,query));
+      section.append(heading,grid);nodes.push(section);
+    }
+    return nodes;
+  }
   function refresh(){
+    for(const section of items.querySelectorAll('details[data-folder]')){
+      if(section.open)folded.delete(section.dataset.folder);else folded.add(section.dataset.folder);
+    }
     const query=search.value.toLocaleLowerCase().trim(),nodes=[];
+    const tree={tiles:[],children:new Map(),total:0};
     if(!draft){
       for(const name of lib.lists.keys())if(name.toLocaleLowerCase().includes(query))nodes.push(talkTile(name));
     }else{
@@ -289,7 +329,7 @@ const openLibrary=(()=>{
         used.get(path).push(name);
       }
       for(const [file,source] of lib.sources){
-        if(isSetup(source.text))continue;
+        if(isSetup(source.text) || source.playlist && !draft.order.includes(file) && source.playlist!==lib.playlists?.get(draft.name)?.path)continue;
         const info=chapter(file,defaultSeparators(draft.format)),names=used.get(file)||[];
         const included=draft.order.includes(file);
         if(![info.name,file,info.keywords,...names].join(' ').toLocaleLowerCase().includes(query))continue;
@@ -297,7 +337,7 @@ const openLibrary=(()=>{
         const tile=el('div','lib-tile lib-chapter');
         const preview=chapterCover(info,draft.chapterCovers.get(file));preview.title=info.name;
         const title=el('strong','lib-label',info.name);
-        tile.append(preview,title,el('small','lib-file',file),el('small','',count(info.count,'slide')+(info.duration?' · '+info.duration+' min':'')));
+        tile.append(preview,title,el('small','lib-file',source.playlist?'Presentation-only slide':file),el('small','',count(info.count,'slide')+(info.duration?' · '+info.duration+' min':'')));
         if(info.keywords)tile.append(el('small','lib-tags',info.keywords));
         if(names.length){
           const usage=el('details','lib-usage');
@@ -313,15 +353,29 @@ const openLibrary=(()=>{
           const change=button('',()=>pickCover(info),'lib-change-cover','Change cover for '+info.name);
           change.innerHTML=coverIcon;tile.append(change);
         }
-        nodes.push(tile);
+        let group=tree,path='';
+        tree.total++;
+        for(const folder of file.split('/').slice(0,-1)){
+          path+=folder+'/';
+          if(!group.children.has(folder))group.children.set(folder,{path,tiles:[],children:new Map(),total:0});
+          group=group.children.get(folder);group.total++;
+        }
+        group.tiles.push(tile);
       }
+      nodes.push(...renderFolders(tree,query));
     }
-    $('library-count').textContent=count(nodes.length,draft?'chapter':'presentation');
+    $('library-count').textContent=count(draft?tree.total:nodes.length,draft?'chapter':'presentation');
     items.replaceChildren(...(nodes.length?nodes:[el('p','lib-empty','No matches. Try another search or filter.')]));
   }
   async function commit(){
     const name=nameInput.value.trim();
     if(!name || (!draft.name && (lib.lists.has(name)||lib.indexes.has(name)))){message.textContent='Choose a new presentation name.';nameInput.focus();return}
+    if($('lib-playlist').checked && $('lib-inline-text').value.trim()){
+      message.textContent='Add the draft slide or clear its text before saving.';return;
+    }
+    if(draft.order.some(f=>draft.local.has(f) || lib.sources.get(f)?.playlist) && !$('lib-playlist').checked){
+      message.textContent='Choose a separate Markdown playlist to keep the inline slides.';return;
+    }
     const lists=new Map(lib.lists),indexes=new Map(lib.indexes);
     if(indexes.has('')){indexes.set(lib.root,indexes.get(''));indexes.delete('')}
     const base=indexes.get(name) || captureSetup(),files=draft.order;
@@ -332,9 +386,10 @@ const openLibrary=(()=>{
       bookmarks:draft.name?base.bookmarks.filter(b=>files.includes(b.slide[0])):[]};
     indexes.set(name,setup);lists.set(name,files);
     const next={...lib,lists,indexes,hasManifest:true,designs:[...lists],active:name};
+    if(draft.local.size)next.sources=new Map([...lib.sources,...draft.local]);
     saving=true;dialog.inert=true;
     try{
-      const status=await saveLibraryIndex(lib,next,name);
+      const status=await saveLibraryIndex(lib,next,name,$('lib-playlist').checked);
       if(choose(name,false,next))setupMessage(status);
     }catch(err){message.textContent=err.name==='AbortError'?'Save canceled.':err.message}
     finally{saving=false;dialog.inert=false}
@@ -361,6 +416,7 @@ const openLibrary=(()=>{
       for(const file of activeFiles)library.sources.set(file.name,file);
       library.indexes.set(library.hasManifest?library.current:'',captureSetup());
     }
+    if(lib!==library)folded.clear();
     lib=library;draft=null;cache=new Map();urls=new Map();
     const local=fileResolver(lib,urls);
     resolve=path=>{const url=local(path);return /^(blob:|data:image\/)/i.test(url)?url:''};

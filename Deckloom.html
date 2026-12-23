@@ -734,7 +734,7 @@ header,.bar,footer,.tools,.brand,.modes{display:flex;align-items:center}header{g
 main{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;padding:0 clamp(10px,3vw,46px)}.bar,footer{justify-content:space-between;gap:8px;padding:12px 0;font-size:.86rem}.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.modes{padding:3px;border:1px solid var(--line);border-radius:9px}.modes button{border:0;background:transparent;padding:.28em .8em}.modes [aria-pressed=true]{background:var(--ink);color:var(--panel)}
 #viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:12px}.card{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:safe center;padding:clamp(18px,5vw,80px);height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}.card[hidden]{display:none}.paper{position:relative;width:min(100%,65ch);margin-inline:auto;font-size:clamp(1rem,1.8vw,1.55rem);overflow-wrap:anywhere}.kicker{color:inherit;opacity:.8;font:600 .76rem/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;margin-bottom:1.6rem}.content{line-height:1.5;display:flow-root}.content :is(h1,h2,h3){font-family:var(--display);line-height:1.1;letter-spacing:-.025em;margin:.45em 0}.content h1{font-size:clamp(2rem,4.7vw,5rem)}.content h2{font-size:clamp(1.7rem,3.8vw,3.6rem)}.content p{margin:.65em 0}.content :is(img,video,iframe,canvas,svg){max-width:100%!important;max-height:53dvh!important;object-fit:contain}.content :is(img,video){height:auto}.content iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}.content pre,.content table{max-width:100%;overflow:auto;display:block}.content pre{background:var(--soft);color:var(--ink);padding:1em;border-radius:8px;font-size:.78em}.content a{color:var(--accent)}.content .fragment:not(.visible){visibility:hidden}.reading .card{min-height:65%;height:auto;overflow:visible;margin-bottom:16px}.reading .fragment{visibility:visible!important;opacity:1!important}.photo{background-image:linear-gradient(var(--veil),var(--veil)),var(--photo);background-size:cover,var(--size,cover);background-position:center;background-repeat:no-repeat;color:white;background-color:#172c36}#error{padding:8px}#menu{font-size:1rem}.rail-closed aside{display:none}
 @media(max-width:750px){aside{position:absolute;inset:0 auto 0 0;z-index:5;width:min(85vw,300px);box-shadow:8px 0 28px #0002}.bar,footer{padding:7px 0}.card{padding:22px}.tools{gap:5px}.tools label{font-size:0}.tools select{font-size:.85rem;max-width:105px}header{padding:8px;gap:6px}.brand{font-size:1.08rem}.brand-icon{width:25px;height:25px}}
-.exhibit .paper{width:100%;max-width:1300px}.exhibit .content{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-content:center;align-items:center;gap:0 clamp(16px,3vw,55px)}.exhibit .content>*{grid-column:1;min-width:0}.exhibit .content>.exhibit-media{grid-column:2;grid-row:1 / span 5;text-align:center;width:100%;margin:0}.exhibit img,.exhibit video{display:block;width:auto;max-height:58dvh!important;margin:auto;border-radius:6px}.exhibit .fragment{grid-column:1;font-size:.85em;margin:.4em 0}.exhibit .kicker{color:var(--accent)}
+.exhibit .paper{width:100%;max-width:1300px}.exhibit .content{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-content:center;align-items:center;gap:0 clamp(16px,3vw,55px)}.exhibit .content>*{grid-column:1;min-width:0}.exhibit .content>.exhibit-media{grid-column:2;grid-row:1 / -1;text-align:center;width:100%;margin:0}.exhibit img,.exhibit video{display:block;width:auto;max-height:58dvh!important;margin:auto;border-radius:6px}.exhibit .fragment{grid-column:1;font-size:.85em;margin:.4em 0}.exhibit .kicker{color:var(--accent)}
 @media(max-width:850px){.exhibit .content{display:flex;flex-direction:column;align-items:flex-start;gap:.45em}.exhibit h1{align-self:start}.exhibit .content img,.exhibit .content video{max-height:34dvh!important}.exhibit .content>.exhibit-media{align-self:center}.exhibit .kicker{margin-bottom:.55em}}
 .chapter-row{display:flex;align-items:center;border-block:2px solid transparent}.chapter-row .chapter{flex:1;min-width:0}.chapter-row .grip{flex:none;width:30px;text-align:center;padding:4px 2px;color:var(--accent);touch-action:none;user-select:none;cursor:grab}.chapter-row .grip:active{cursor:grabbing}.chapter-row.dragging{opacity:.55}.chapter-row.drop-before{border-top-color:var(--accent)}.chapter-row.drop-after{border-bottom-color:var(--accent)}
 .finder{margin:0 6px 12px}.finder input{width:100%;min-width:0;padding:8px 10px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.88rem}.finder input::placeholder{color:var(--ink);opacity:.7}.result-group{display:block;color:var(--accent);font-size:.8rem;margin:14px 8px 2px}footer{flex-wrap:wrap}footer>div{margin-left:auto}footer #resume{font-size:.85em}footer #location{min-width:0}
@@ -918,7 +918,7 @@ main{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;padding:
 #map-grid .map-toggle{padding:.5em .65em;font-weight:650;overflow-wrap:anywhere}
 .map-toggle::before{content:'▸';margin-right:.45em;color:var(--accent)}.map-toggle[aria-expanded=true]::before{content:'▾'}
 
-.card.media-only{padding:clamp(8px,1.5vmin,20px)}
+.card.media-only,.card.video-slide{padding:min(var(--media-padding,3.5vmin),20vmin,20cqw)}
 .reading .card.media-only{height:100%}
 .media-only .paper,.media-only .content{width:100%;height:100%;min-height:0;max-width:none}
 .media-only .content{display:grid;grid-template-columns:repeat(var(--media-columns),minmax(0,1fr));grid-template-rows:repeat(var(--media-rows),minmax(0,1fr));gap:.5em;place-items:center}
@@ -934,7 +934,7 @@ main{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;padding:
 .card:not(.media-only) .content figure{max-width:100%;margin-inline:0}
 
 /* Let the caption use its natural height and give the rest of the slide to the player. */
-.card.video-slide{padding:clamp(8px,1.5vmin,20px);justify-content:flex-start}
+.card.video-slide{justify-content:flex-start}
 .reading .card.video-slide{height:100%}
 .video-slide .paper{width:100%;height:100%;max-width:none;min-height:0}
 .video-slide .content,.video-slide .video-stack{display:flex;flex-direction:column;gap:.35rem}
@@ -990,7 +990,7 @@ main{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;padding:
 #theme-preview h1{font-size:1.55rem}#theme-preview p{margin:.3em 0}
 .card .content strong,#theme-preview strong,.content .fragment.visible,#theme-preview .fragment{color:var(--accent)}
 .card.photo .content{--accent:color-mix(in srgb,var(--photo-accent,white) 50%,white)}
-.card.photo[data-feather] .content :is(h1,h2,h3,h4,h5,h6,p,li,strong,span),.map-preview.photo[data-feather] .map-excerpt{ text-shadow:var(--text-feather) }
+.card[data-feather] .content :is(h1,h2,h3,h4,h5,h6,p,li,strong,span),.map-preview[data-feather] .map-excerpt{ text-shadow:var(--text-feather) }
 
 #source-text,#source-lines{padding-block:var(--source-edge,8px)}
 
@@ -1046,6 +1046,14 @@ html[data-slide-background] #theme-preview{background-color:var(--slide-backgrou
 #check-dialog{width:min(68rem,96vw);max-height:85vh;overflow:auto;color:var(--ink);background:var(--panel)}#check-results{overflow-wrap:anywhere}#check-results section{margin-bottom:1rem}#undo-outline{margin:.5em 0}
 /* Author-facing Markdown classes for a heading and one illustration. */
 @media(min-width:851px){
+  /* The image spans the grid. Equal outer tracks center up to five text blocks together. */
+  .exhibit .content{grid-template-rows:1fr repeat(5,max-content) 1fr}
+  .exhibit .content>:where(:nth-child(1 of :not(.exhibit-media))){grid-row:2;margin-top:0}
+  .exhibit .content>:where(:nth-child(2 of :not(.exhibit-media))){grid-row:3}
+  .exhibit .content>:where(:nth-child(3 of :not(.exhibit-media))){grid-row:4}
+  .exhibit .content>:where(:nth-child(4 of :not(.exhibit-media))){grid-row:5}
+  .exhibit .content>:where(:nth-child(5 of :not(.exhibit-media))){grid-row:6}
+  .exhibit .content>:where(:nth-last-child(1 of :not(.exhibit-media))){margin-bottom:0}
   .card.exhibit.split-left .content{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
   .card.exhibit.split-left .content>*{grid-column:2}
   .card.exhibit.split-left .content>.exhibit-media{grid-column:1}
@@ -1333,7 +1341,7 @@ body:has(#welcome:not([hidden])) #library{display:none}
 #library-dialog .lib-primary:hover{outline:2px solid var(--accent)}
 #library-body{display:flex;flex:1;min-height:0}
 #lib-items{flex:1;min-width:0;padding:1.2rem;display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1rem;overflow:auto;overscroll-behavior:contain}
-#lib-outline:not([hidden])+#lib-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+#lib-outline:not([hidden])+#lib-items,.lib-folder-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
 .lib-tile{min-width:0;display:flex;flex-direction:column;align-self:start;gap:.45rem;background:var(--panel);padding:.65rem;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
 .lib-tile:hover{border-color:var(--accent)}
 .lib-open{display:flex;flex-direction:column;gap:.4rem;padding:0;text-align:start;border:0;position:relative}
@@ -1378,7 +1386,7 @@ body:has(#welcome:not([hidden])) #library{display:none}
   #lib-items{overflow:visible}
   #lib-outline{width:100%;border:0;border-bottom:1px solid var(--line);overflow:visible}
   #lib-order{min-height:0;padding-bottom:0}
-  #lib-outline:not([hidden])+#lib-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr))}
+  #lib-outline:not([hidden])+#lib-items,.lib-folder-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr))}
   .lib-row button{min-width:2.25rem;min-height:2.25rem}
   #library-count{display:none}
   .lib-footer span{flex-basis:100%}
@@ -1407,7 +1415,9 @@ body>header :is(#menu,#library,#overview,#quick-find),#slide-details,#location,#
 }
 body>header #open{color:var(--ink);background:var(--panel);margin-inline-start:auto}
 body>header #quick-find{margin-inline-start:auto}
-body>header #quick-find+#open{margin-inline-start:0}
+body>header #refresh-content[hidden]{display:none}
+@media(max-width:1100px){body>header #refresh-content span{display:none}}
+body>header #refresh-content~#open{margin-inline-start:0}
 body:has(#welcome:not([hidden])) header #quick-find{display:none}
 body:has(#welcome:not([hidden])) header .tools::before{display:none}
 body:has(#welcome:not([hidden])) header #open{margin-left:auto}
@@ -1644,7 +1654,7 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
 
 /* Explicit Markdown columns follow source order, even inside the split editor. */
 .card.has-columns .paper{width:100%;max-width:none;container-type:inline-size}
-.deck-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(1rem,4cqw,4rem);align-items:flex-start}
+.deck-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(1rem,4cqw,4rem);align-items:center}
 .deck-column{min-width:0;display:flow-root;container-type:inline-size}
 .deck-column>:first-child{margin-top:0}
 .deck-column>:last-child{margin-bottom:0}
@@ -1655,12 +1665,35 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
   .deck-columns{grid-template-columns:100%}
   .card .deck-column :is(img,video,iframe){max-height:30dvh!important}
 }
+
+#slide-feather{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;margin-block:.8em}
+#text-feather{min-width:5rem;flex:1}
+
+.lib-folder{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:.7rem;overflow-wrap:anywhere}
+.lib-folder>summary{cursor:pointer;padding:.7rem;background:var(--soft);border-radius:.65rem}
+.lib-folder>summary small{margin-inline-start:.75rem;color:var(--accent)}
+.lib-folder-grid{display:grid;gap:.7rem;padding:clamp(3px,1.5%,14px)}
+
+.padding-setting{flex:1 1 13rem;min-width:0;font-size:.86rem}
+.padding-setting>div{display:flex;gap:.35rem}
+#media-padding{width:6rem}
+#padding-help{display:block;margin-top:.25rem;opacity:.8}
+:is(html[data-theme-align="center"],html[data-theme-align="right"]) .card:not([data-text-align]),
+html:not([data-theme-align]) .card.photo:not([data-text-align]),
+.card:is([data-text-align="center"],[data-text-align="right"]){
+  & .content :is(ul,ol){padding-inline-start:0;list-style-position:inside}
+  & .content li>p:first-child{display:inline}
+}
+
+#lib-inline summary{cursor:pointer;color:var(--accent);font-weight:600}
+#lib-inline-text{display:block;width:100%;margin:.5rem 0;padding:.6rem;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;resize:vertical}
 </style></head>
 <body><header><button id="menu" title="Show or hide chapters" aria-label="Toggle chapters" aria-controls="rail"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM9 3v18"/></svg></button><b class="brand" title="Same chapters. Different audience. New talk."><span class="brand-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8">
   <path d="M9 10V6h7a10 10 0 0 1 0 20H9V15"/>
   <path d="M5 12.5h11.5M13 18h6" stroke-linecap="round"/>
 </svg></span>Deckloom</b><div class="tools"><button id="library" aria-haspopup="dialog" title="Choose a presentation or arrange shared chapters"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16M7 4v16M12 6v14M15 5l5-1 3 15-5 1z"/></svg>Library</button>
-<label id="talk-picker" hidden><select aria-label="Presentation" id="talk-choice"></select></label><button id="overview" aria-keyshortcuts="O" title="Open chapter map (O)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map</button><span id="book" hidden></span><button id="quick-find" title="Find slides and commands (Ctrl or ⌘ K)" aria-label="Quick find" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><kbd>Ctrl K</kbd></button>
+<label id="talk-picker" hidden><select aria-label="Presentation" id="talk-choice"></select></label><button id="overview" aria-keyshortcuts="M" title="Open chapter map (M)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map</button><span id="book" hidden></span><button id="quick-find" title="Find slides and commands (Ctrl or ⌘ K)" aria-label="Quick find" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><kbd>Ctrl K</kbd></button>
+<button id="refresh-content" hidden aria-label="Refresh slides" title="Reload Markdown and media from the open folder and keep your place"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg><span>Refresh</span></button><input id="refresh-folder" type="file" webkitdirectory multiple hidden>
 <button id="open" aria-label="Open folder"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6q0-2 2-2h5l2 3h7q2 0 2 2v2M2 19l3-8h17l-3 9H3z"/></svg><span>Open folder</span></button><input id="folder" type="file" webkitdirectory multiple hidden></div></header>
 <section id="welcome" hidden aria-labelledby="welcome-title">
   <div id="welcome-drop">
@@ -1669,7 +1702,7 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
   <path d="M9 10V6h7a10 10 0 0 1 0 20H9V15"/>
   <path d="M5 12.5h11.5M13 18h6" stroke-linecap="round"/>
 </svg></span>
-    <h1 id="welcome-title">Welcome to <span class="welcome-name">Deckloom <small>v.0.11</small></span></h1>
+    <h1 id="welcome-title">Welcome to <span class="welcome-name">Deckloom <small>v.0.18</small></span></h1>
     <p>Drag your presentation folder here, or choose <strong>Open folder</strong>.</p>
     <button id="welcome-open">Open folder</button>
     <p id="welcome-status" role="status"></p>
@@ -1680,15 +1713,16 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
 
 <button id="save-menu" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save &amp; export</button>
 <input id="setup-file" type="file" accept=".md,text/markdown" hidden>
-<div class="side-end"><small class="rail-version">v.0.11 · <a style="color:inherit" href="https://github.com/Deckloom/Deckloom/blob/main/LICENSE" title="GPLv3 · Free software without warranty. Full terms in the HTML source." target="_blank" rel="noopener">GPLv3</a></small><button id="shortcuts" title="Keyboard shortcuts and quick tutorial" aria-label="Keyboard shortcuts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM5 9h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M5 12h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M8 15h8"/></svg></button></div>
+<div class="side-end"><small class="rail-version">v.0.18 · <a style="color:inherit" href="https://github.com/Deckloom/Deckloom/blob/main/LICENSE" title="GPLv3 · Free software without warranty. Full terms in the HTML source." target="_blank" rel="noopener">GPLv3</a></small><button id="shortcuts" title="Keyboard shortcuts and quick tutorial" aria-label="Keyboard shortcuts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM5 9h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M5 12h.2m3 0h.2m3 0h.2m3 0h.2m3 0h.2M8 15h8"/></svg></button></div>
 </div></aside><div id="rail-divider" role="separator" aria-label="Chapter sidebar width" aria-orientation="vertical" aria-controls="rail" tabindex="0" title="Drag or use arrow keys to resize chapters"></div>
-<main><div class="bar"><div class="modes" aria-label="Reading mode"><button id="edit-source" aria-keyshortcuts="M" title="Edit Markdown (M)" aria-pressed="false" aria-controls="source-pane"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg>Edit</button><button id="present" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0h8"/></svg>Slides</button><button id="read" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12q2 0 2 2v12M6 3q-2 0-2 2v3h4M8 17V5q0-2-2-2M5 17h16q0 4-3 4H8q-3 0-3-4ZM11 8h6m-6 4h4"/></svg>Scroll</button></div><button id="markup-issues" hidden title="Review ignored formatting in Media check" aria-label="Check Markdown formatting">⚠</button><button id="slide-details" aria-label="Slide settings" title="Slide settings" aria-controls="inspector" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14"/><path d="M13 4h4v12h-4z" fill="currentColor" opacity=".3" stroke="none"/></svg><span>Slide settings</span></button></div><div role="status" id="setup-status" hidden></div><div role="alert" id="error" hidden></div><div id="workspace"><section id="source-pane" hidden><div class="source-heading"><label for="source-text" id="source-file">Markdown</label><small id="shared-usage"></small><small id="source-dirty" role="status" hidden>Unsaved changes</small></div><div class="source-tools" role="group" aria-label="Chapter actions"><button id="order-slides" aria-haspopup="dialog">Reorder slides</button><button id="write-source">Save</button><button id="save-source">Download .md</button></div><div id="format-tools" aria-label="Markdown formatting"><div class="format-group" role="group" aria-label="Text"><small>Text</small><div><button data-format="bold" aria-label="Bold" title="Bold"><b>B</b></button><button data-format="italic" aria-label="Italic" title="Italic"><i>I</i></button><button data-format="strike" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button><button data-format="code" aria-label="Inline code" title="Inline code">&lt;/&gt;</button></div></div><div class="format-group" role="group" aria-label="Blocks"><small>Blocks</small><div><button data-format="heading" aria-label="Heading" title="Heading">H</button><button data-format="list" aria-label="List" title="List">☷</button><button data-format="quote" aria-label="Quote" title="Quote">❝</button></div></div><div class="format-group" role="group" aria-label="Reveal"><small>Reveal</small><div><button data-format="fragment" aria-label="Add fragment" title="Add fragment">▷</button><button data-format="bold-fragment" aria-label="Bold fragment" title="Bold fragment">▷<b>B</b></button><button data-format="comment" aria-label="Toggle comment" title="Hide selected content or uncomment it">Comment</button></div></div></div><div id="source-wrap"><div id="source-mask" aria-hidden="true"><pre id="source-lines"></pre></div><textarea aria-haspopup="menu" id="source-text" spellcheck="false"></textarea></div><div id="format-menu" role="menu" aria-label="Format selected Markdown" hidden></div><small id="source-status" role="status"></small></section><div id="viewport" tabindex="0" aria-label="Slides"></div><section id="trash-preview" hidden aria-label="Hidden chapter preview"><div class="trash-preview-tools"><strong id="trash-location"></strong><button id="trash-prev" aria-label="Previous hidden slide">←</button><button id="trash-next" aria-label="Next hidden slide">→</button><button id="trash-close" data-close-icon aria-label="Close hidden chapter preview">×</button></div><div id="trash-slide"></div></section></div>
-<button id="return-main" hidden>← Return to main view</button><button id="exit-presentation" hidden>Exit presentation view</button><footer><button id="resume" hidden>Return to talk</button><button id="location" aria-live="polite" title="Switch between slide numbers and percentage"></button><progress id="progress" aria-label="Presentation progress" value="1" max="1"></progress><div class="playback"><button id="bookmark" aria-keyshortcuts="B" title="Toggle bookmark (B)" aria-label="Bookmark slide" aria-pressed="false">Bookmark</button> <div class="present-split"><button id="presentation-mode" aria-keyshortcuts="P" title="Presentation view (P)" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20z"/></svg>Present</button><button id="present-options" title="Presentation options" aria-label="Presentation options" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div> <button id="prev" aria-label="Previous step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button> <button id="next" aria-label="Next step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></footer><output id="presentation-counter" hidden></output></main><section id="inspector" aria-label="Slide settings" hidden>
+<main><div class="bar"><div class="modes" aria-label="Reading mode"><button id="edit-source" aria-keyshortcuts="E" title="Edit Markdown (E)" aria-pressed="false" aria-controls="source-pane"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg>Edit</button><button id="present" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0h8"/></svg>Slides</button><button id="read" aria-keyshortcuts="S" title="Switch between Slides and Scroll (S)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12q2 0 2 2v12M6 3q-2 0-2 2v3h4M8 17V5q0-2-2-2M5 17h16q0 4-3 4H8q-3 0-3-4ZM11 8h6m-6 4h4"/></svg>Scroll</button></div><button id="markup-issues" hidden title="Review ignored formatting in Media check" aria-label="Check Markdown formatting">⚠</button><button id="slide-details" aria-label="Slide settings" title="Slide settings" aria-controls="inspector" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14"/><path d="M13 4h4v12h-4z" fill="currentColor" opacity=".3" stroke="none"/></svg><span>Slide settings</span></button></div><div role="status" id="setup-status" hidden></div><div role="alert" id="error" hidden></div><div id="workspace"><section id="source-pane" hidden><div class="source-heading"><label for="source-text" id="source-file">Markdown</label><small id="shared-usage"></small><small id="source-dirty" role="status" hidden>Unsaved changes</small></div><div class="source-tools" role="group" aria-label="Chapter actions"><button id="order-slides" aria-haspopup="dialog">Reorder slides</button><button id="write-source">Save</button><button id="save-source">Download .md</button></div><div id="format-tools" aria-label="Markdown formatting"><div class="format-group" role="group" aria-label="Text"><small>Text</small><div><button data-format="bold" aria-label="Bold" title="Bold"><b>B</b></button><button data-format="italic" aria-label="Italic" title="Italic"><i>I</i></button><button data-format="strike" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button><button data-format="code" aria-label="Inline code" title="Inline code">&lt;/&gt;</button></div></div><div class="format-group" role="group" aria-label="Blocks"><small>Blocks</small><div><button data-format="heading" aria-label="Heading" title="Heading">H</button><button data-format="list" aria-label="List" title="List">☷</button><button data-format="quote" aria-label="Quote" title="Quote">❝</button></div></div><div class="format-group" role="group" aria-label="Reveal"><small>Reveal</small><div><button data-format="fragment" aria-label="Add fragment" title="Add fragment">▷</button><button data-format="bold-fragment" aria-label="Bold fragment" title="Bold fragment">▷<b>B</b></button><button data-format="comment" aria-label="Toggle comment" title="Hide selected content or uncomment it">Comment</button></div></div></div><div id="source-wrap"><div id="source-mask" aria-hidden="true"><pre id="source-lines"></pre></div><textarea aria-haspopup="menu" id="source-text" spellcheck="false"></textarea></div><div id="format-menu" role="menu" aria-label="Format selected Markdown" hidden></div><small id="source-status" role="status"></small></section><div id="viewport" tabindex="0" aria-label="Slides"></div><section id="trash-preview" hidden aria-label="Hidden chapter preview"><div class="trash-preview-tools"><strong id="trash-location"></strong><button id="trash-prev" aria-label="Previous hidden slide">←</button><button id="trash-next" aria-label="Next hidden slide">→</button><button id="trash-close" data-close-icon aria-label="Close hidden chapter preview">×</button></div><div id="trash-slide"></div></section></div>
+<button id="return-main" hidden>← Return to main view</button><button id="exit-presentation" hidden>Exit presentation view</button><footer><button id="resume" hidden>Return to talk</button><button id="location" aria-live="polite" title="Switch between slide numbers and percentage"></button><progress id="progress" aria-label="Presentation progress" value="1" max="1"></progress><div class="playback"><button id="bookmark" aria-keyshortcuts="B" title="Toggle bookmark (B)" aria-label="Bookmark slide" aria-pressed="false">Bookmark</button> <div class="present-split"><button id="presentation-mode" aria-keyshortcuts="F P" title="Presentation view (F or P)" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20z"/></svg>Present</button><button id="present-options" title="Presentation options" aria-label="Presentation options" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div> <button id="prev" aria-label="Previous step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button> <button id="next" aria-label="Next step"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></footer><output id="presentation-counter" hidden></output></main><section id="inspector" aria-label="Slide settings" hidden>
 <button id="close-details" data-close-icon aria-label="Close slide details" title="Close slide details">×</button><h2>Slide settings</h2>
 <small id="detail-location"></small><h3 id="detail-title"></h3>
 <div class="alignment-setting"><span>Text alignment</span><div id="slide-align" class="alignment-buttons" role="group" aria-label="Text alignment"><button type="button" value="left" aria-label="Align left" title="Align left" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h18M3 20h11"/></svg></button><button type="button" value="center" aria-label="Align center" title="Align center" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M7 10h10M3 15h18M7 20h10"/></svg></button><button type="button" value="right" aria-label="Align right" title="Align right" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M10 10h11M3 15h18M10 20h11"/></svg></button><button type="button" value="default" aria-label="Follow theme" title="Follow theme" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div>
+<label id="slide-feather">Text feathering <input id="text-feather" type="range" min="0" max="24" step="1"><output id="feather-value"></output></label>
 <fieldset id="background-tools"><legend>Background image</legend><label>Slide image <select id="background-image"></select></label><button id="use-background">Use as background</button>
-<div id="background-options" hidden><button id="restore-image">Restore as slide image</button><label>Image fit <select id="background-fit"><option value="cover">Fill slide</option><option value="contain">Show whole image</option></select></label><label>Text feathering <input id="text-feather" type="range" min="0" max="24" step="1"><output id="feather-value"></output></label><label>Dim behind text <input id="background-dim" type="range" min="0" max="100"></label><label><input id="background-pixels" type="checkbox"> Crisp pixel edges</label></div></fieldset><h4>Speaker notes</h4><p id="detail-notes"></p><button id="all-settings"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg>All settings</button></section></div>
+<div id="background-options" hidden><button id="restore-image">Restore as slide image</button><label>Image fit <select id="background-fit"><option value="cover">Fill slide</option><option value="contain">Show whole image</option></select></label><label>Dim behind text <input id="background-dim" type="range" min="0" max="100"></label><label><input id="background-pixels" type="checkbox"> Crisp pixel edges</label></div></fieldset><h4>Speaker notes</h4><p id="detail-notes"></p><button id="all-settings"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg>All settings</button></section></div>
 <dialog class="workspace-dialog" id="organize-dialog" aria-labelledby="organize-dialog-title">
 <div class="dialog-head"><h2 id="organize-dialog-title">Organize chapters</h2><button class="dismiss" data-close-icon aria-label="Close organize chapters">×</button></div>
 <label class="rail-preview-choice"><input type="checkbox" id="rail-previews"> Show chapter previews</label><p>Drag chapters to reorder them. Drop one on another to nest it. Ctrl or ⌘ click selects several.</p><div id="chapter-choices"></div>
@@ -1742,12 +1776,12 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
 <dialog id="theme-dialog" class="utility-dialog" aria-labelledby="theme-heading"><div class="map-head"><h2 id="theme-heading">Settings</h2><button id="close-themes" data-close-icon aria-label="Close settings" title="Close settings">×</button></div><div class="settings-layout"><nav id="theme-sections" aria-label="Settings sections"><button data-pane="video" aria-controls="video"><span aria-hidden="true">▷</span>Playback</button><button data-pane="motion" aria-controls="motion"><span aria-hidden="true">✦</span>Transitions</button><button data-pane="palette" aria-controls="palette"><span aria-hidden="true">◈</span>Themes</button><button data-pane="fonts" aria-controls="fonts"><span aria-hidden="true">Aa</span>Appearance</button><button data-pane="progress-settings" aria-controls="progress-settings"><span aria-hidden="true">◒</span>Progress</button><button data-pane="break-format" aria-controls="break-format"><span aria-hidden="true">¶</span>Slide breaks</button></nav><div id="settings-scroll" tabindex="0" aria-label="Settings"><section class="settings-section" id="video"><h3>Playback</h3><label class="rail-action"><span class="action-icon" aria-hidden="true">▶</span>Video autoplay<select id="video-autoplay"><option value="off">⏹ Off</option><option value="sound">🔊 With sound</option><option value="muted">🔇 Muted</option></select></label></section>
 <section class="settings-section" id="motion"><h3>Transitions</h3><section class="motion-section"><div class="motion-section-title"><span aria-hidden="true">▤</span><h3>Main chapters</h3><button data-preview-motion="main" aria-label="Preview main chapters animation">Preview</button></div><div class="motion-fields"><label>Chapter transition<select id="main-transition"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom" selected>Zoom</option><option value="flip">Page turn</option><option value="off">None</option></select></label><label>Element entrance<select id="main-elements"><option value="off">None</option><option value="fade">Fade in</option><option value="typewriter">Typewriter</option><option value="flow">Flow In</option><option value="fly">Fly in</option><option value="scatter" selected>Fly in from screen edges</option></select></label><label class="motion-speed">Animation speed<select id="main-speed"><option value="off">Off</option><option value="fast">Fast</option><option value="normal">Normal</option><option value="slow" selected>Slow</option></select></label></div></section><section class="motion-section"><div class="motion-section-title"><span aria-hidden="true">↳</span><h3>Subchapters</h3><button data-preview-motion="sub" aria-label="Preview subchapters animation">Preview</button></div><div class="motion-fields"><label>Element entrance<select id="sub-elements"><option value="off">None</option><option value="fade">Fade in</option><option value="typewriter">Typewriter</option><option value="flow">Flow In</option><option value="fly" selected>Fly in</option><option value="scatter">Fly in from screen edges</option></select></label><label class="motion-speed">Animation speed<select id="sub-speed"><option value="off">Off</option><option value="fast">Fast</option><option value="normal" selected>Normal</option><option value="slow">Slow</option></select></label></div></section><section class="motion-section"><div class="motion-section-title"><span aria-hidden="true">▱</span><h3>Ordinary slides</h3><button data-preview-motion="slide" aria-label="Preview ordinary slides animation">Preview</button></div><div class="motion-fields"><label>Element entrance<select id="element-transition"><option value="off">None</option><option value="fade" selected>Fade in</option><option value="typewriter">Typewriter</option><option value="flow">Flow In</option><option value="fly">Fly in</option><option value="scatter">Fly in from screen edges</option></select></label><label class="motion-speed">Animation speed<select id="slide-speed"><option value="off">Off</option><option value="fast" selected>Fast</option><option value="normal">Normal</option><option value="slow">Slow</option></select></label></div></section><section class="motion-section"><div class="motion-section-title"><span aria-hidden="true">◐</span><h3>Fragment reveals</h3><button data-preview-motion="fragment" aria-label="Preview fragment reveal">Preview</button></div><div class="motion-fields"><label>Reveal effect<select id="fragment-transition"><option value="scatter-zoom" selected>Zoom &amp; fly in from screen edges</option><option value="inherit">Use slide entrance</option><option value="off">None</option><option value="fade">Fade in</option><option value="typewriter">Typewriter</option><option value="flow">Flow In</option><option value="fly">Fly in</option><option value="scatter">Fly in from screen edges</option></select></label><label class="motion-speed">Animation speed<select id="fragment-speed"><option value="off">Off</option><option value="fast">Fast</option><option value="normal">Normal</option><option value="slow" selected>Slow</option></select></label></div></section></section>
 <section class="settings-section" id="palette"><h3>Themes</h3><select id="theme" aria-label="Theme" hidden></select><div id="theme-preview"><div class="content"><h1></h1><p>Body text · <strong>Bold emphasis</strong> · <em>Italic</em></p><span class="fragment visible">Revealed fragment</span></div></div><div class="contrast-label">Highest contrast first</div><div id="theme-options"></div></section>
-<section class="settings-section" id="fonts"><h3>Appearance</h3><fieldset id="typography"><legend>Customize selected theme</legend><div class="alignment-setting"><span>Text alignment</span><div id="theme-align" class="alignment-buttons" role="group" aria-label="Text alignment"><button type="button" value="left" aria-label="Align left" title="Align left" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h18M3 20h11"/></svg></button><button type="button" value="center" aria-label="Align center" title="Align center" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M7 10h10M3 15h18M7 20h10"/></svg></button><button type="button" value="right" aria-label="Align right" title="Align right" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M10 10h11M3 15h18M10 20h11"/></svg></button><button type="button" value="default" aria-label="Theme default" title="Theme default" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div><label>Slide font <select id="slide-font"><option value="default">Theme default</option><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label><label>Bold weight <select id="bold-weight"><option value="default">Theme default</option><option>600</option><option>700</option><option>900</option></select></label><label>Bold effect <select id="bold-effect"><option value="default">Theme default</option><option value="underline">Underline</option><option value="glow">Glow</option></select></label><label>Bold color <input type="color" id="bold-color"></label><label>Slide background<input type="color" id="slide-background"></label><button id="reset-background">Use theme background</button><label>Default background image<input id="theme-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button id="clear-theme-image">Remove image</button><small id="theme-image-status" role="status"></small><button id="reset-type">Reset typography</button></fieldset></section>
+<section class="settings-section" id="fonts"><h3>Appearance</h3><fieldset id="typography"><legend>Customize selected theme</legend><div class="alignment-setting"><span>Text alignment</span><div id="theme-align" class="alignment-buttons" role="group" aria-label="Text alignment"><button type="button" value="left" aria-label="Align left" title="Align left" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 10h11M3 15h18M3 20h11"/></svg></button><button type="button" value="center" aria-label="Align center" title="Align center" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M7 10h10M3 15h18M7 20h10"/></svg></button><button type="button" value="right" aria-label="Align right" title="Align right" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M10 10h11M3 15h18M10 20h11"/></svg></button><button type="button" value="default" aria-label="Theme default" title="Theme default" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button></div></div><div class="padding-setting"><label for="media-padding">Media padding</label><div><input id="media-padding" type="number" min="0" max="20" step="any" value="3.5" aria-describedby="padding-help"><select id="padding-unit" aria-label="Media padding unit"><option>%</option><option>px</option></select></div><small id="padding-help">Full-slide images and players. % uses the shorter screen side.</small></div><label>Slide font <select id="slide-font"><option value="default">Theme default</option><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label><label>Bold weight <select id="bold-weight"><option value="default">Theme default</option><option>600</option><option>700</option><option>900</option></select></label><label>Bold effect <select id="bold-effect"><option value="default">Theme default</option><option value="underline">Underline</option><option value="glow">Glow</option></select></label><label>Bold color <input type="color" id="bold-color"></label><label>Slide background<input type="color" id="slide-background"></label><button id="reset-background">Use theme background</button><label>Default background image<input id="theme-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button id="clear-theme-image">Remove image</button><small id="theme-image-status" role="status"></small><button id="reset-type">Reset typography</button></fieldset></section>
 <section class="settings-section" id="progress-settings"><h3>Progress</h3><fieldset class="playback-progress"><legend>Progress display</legend>
 <label class="progress-option">Slide counter<select id="counter-mode"><option value="pages">Page numbers</option><option value="percent">Percentage (%)</option><option value="off">Hidden</option></select></label>
 <label class="progress-option"><input id="show-progress" type="checkbox" checked>Show progress bar</label>
 <label class="progress-option"><input id="present-progress" type="checkbox">Also show in presentation view</label></fieldset></section>
-<section class="settings-section" id="break-format"><h3>Slide breaks</h3><fieldset id="break-settings"><legend>Markdown slide breaks</legend><p>A <strong>slide break</strong> starts the next slide in the same section. A <strong>subchapter break</strong> starts a slide and adds a section to the chapter list and Map. The first slide’s heading names the section.</p><label>Format <select id="break-mode"><option value="blank">Empty lines (default)</option><option value="dash">Markdown (---)</option><option value="custom">Custom markers</option></select></label><div id="break-counts" hidden><label>Empty lines for next slide <input id="break-lines" type="number" min="1" max="99"></label><label>Empty lines for subchapter <input id="break-group-lines" type="number" min="2" max="99" placeholder="Optional"></label></div><div id="break-markers" hidden><label>Next slide <input id="break-slide" maxlength="120" placeholder="---"></label><label>New subchapter (optional) <input id="break-section" maxlength="120" placeholder="--"></label></div><p id="break-help"></p><output id="break-example" aria-label="Slide break example"></output><button id="apply-breaks" type="button">Apply slide breaks</button><small id="break-status" role="status"></small></fieldset></section></div></div></dialog><dialog id="version-dialog" class="utility-dialog" aria-labelledby="version-title"><div class="map-head"><h2 id="version-title">Save presentation as…</h2><button class="dismiss" data-close-icon aria-label="Close save options">×</button></div><form id="save-named"><label>Presentation name <input id="presentation-name" required maxlength="100"></label><button>Save to folder index</button></form><p>Keep chapter order, hidden chapters and settings in <code>deckloom-index.md</code>. Choose the presentation folder when saving.</p><p id="version-message" role="status"></p></dialog>
+<section class="settings-section" id="break-format"><h3>Slide breaks</h3><fieldset id="break-settings"><legend>Markdown slide breaks</legend><p>A <strong>slide break</strong> starts the next slide in the same section. A <strong>subchapter break</strong> starts a slide and adds a section to the chapter list and Map. The first slide’s heading names the section.</p><label>Format <select id="break-mode"><option value="blank">Empty lines (default)</option><option value="dash">Markdown (---)</option><option value="custom">Custom markers</option></select></label><div id="break-counts" hidden><label>Empty lines for next slide <input id="break-lines" type="number" min="1" max="99"></label><label>Empty lines for subchapter <input id="break-group-lines" type="number" min="2" max="99" placeholder="Optional"></label></div><div id="break-markers" hidden><label>Next slide <input id="break-slide" maxlength="120" placeholder="---"></label><label>New subchapter (optional) <input id="break-section" maxlength="120" placeholder="--"></label></div><p id="break-help"></p><output id="break-example" aria-label="Slide break example"></output><button id="apply-breaks" type="button">Apply slide breaks</button><small id="break-status" role="status"></small></fieldset></section></div></div></dialog><dialog id="version-dialog" class="utility-dialog" aria-labelledby="version-title"><div class="map-head"><h2 id="version-title">Save presentation as…</h2><button class="dismiss" data-close-icon aria-label="Close save options">×</button></div><form id="save-named"><label>Presentation name <input id="presentation-name" required maxlength="100"></label><label><input id="copy-playlist" type="checkbox"> Separate Markdown playlist</label><button>Save presentation</button></form><p>Save a separate file in <code>presentations/</code> or use the shared <code>deckloom-index.md</code>.</p><p id="version-message" role="status"></p></dialog>
 <dialog id="cover-dialog" class="workspace-dialog" aria-labelledby="cover-title">
   <div class="dialog-head"><h2 id="cover-title">Choose cover</h2><button class="dismiss" data-close-icon aria-label="Close cover picker">×</button></div>
   <p>Choose an image from this folder for previews. Slides stay unchanged.</p>
@@ -1771,6 +1805,10 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
     <section id="lib-outline" hidden>
       <label id="lib-name-label">Presentation name<input id="lib-name" maxlength="100" placeholder="Name this presentation"></label>
       <button id="lib-set-cover" title="Choose a cover for this presentation">Presentation cover</button>
+      <details id="lib-inline" hidden><summary>Add a presentation-only slide</summary>
+        <textarea id="lib-inline-text" rows="3" aria-label="Markdown for this slide" placeholder="# Welcome"></textarea>
+        <button id="lib-inline-add">Add slide</button>
+      </details>
       <h3 id="lib-selection"></h3>
       <div id="lib-order"></div>
       <small>Remove a chapter here to leave it out of this presentation. Its Markdown file stays in the folder.</small>
@@ -1780,6 +1818,7 @@ main>footer #progress::-webkit-progress-value{background:var(--ink)}
   <div class="lib-footer">
     <span id="library-message" role="status"></span>
     <button id="lib-current">Browse chapters</button>
+    <label id="playlist-choice" hidden><input type="checkbox" id="lib-playlist"> Separate Markdown playlist</label>
     <button id="lib-save" class="lib-primary" hidden>Save to index</button>
   </div>
 </dialog>
@@ -1897,12 +1936,17 @@ const themeIcons={Parchment:'📜',Midnight:'🌙',Forest:'🌿',Blueprint:'📐
 const fontChoices={sans:'system-ui,sans-serif',serif:'Georgia,serif',mono:'monospace'};
 const textAlignments=['left','center','right'];
 let typography={};
+const paddingLimit=unit=>unit==='px'?240:20;
+function validPadding(value,unit){
+  return ['%','px'].includes(unit) && Number.isFinite(value) && value>=0 && value<=paddingLimit(unit);
+}
 function validateTypography(styles){
   if(!styles || typeof styles!=='object' || Array.isArray(styles))throw Error('Invalid theme typography.');
   for(const [name,v] of Object.entries(styles)){
     if(!Object.hasOwn(themes,name) || !v || !['default',...Object.keys(fontChoices)].includes(v.font) ||
        !['default','600','700','900'].includes(v.weight) || !['default','underline','glow'].includes(v.effect) ||
        (v.image!=null && (typeof v.image!=='string' || !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(v.image))) ||
+       (v.padding!=null && !validPadding(v.padding,v.paddingUnit)) ||
        (v.align!=null && v.align!=='default' && !textAlignments.includes(v.align)) ||
        (v.background!=null && !/^#[0-9a-f]{6}$/i.test(v.background)) ||
        (v.color!==null && !/^#[0-9a-f]{6}$/i.test(v.color)))throw Error('Invalid theme typography.');
@@ -1921,6 +1965,9 @@ function bindAlignment(group,choose){
 function editTypography(){
   const name=$('theme').value,style=typography[name];
   showAlignment($('theme-align'),style?.align ?? 'default');
+  $('padding-unit').value=style?.paddingUnit==='px'?'px':'%';
+  $('media-padding').max=paddingLimit($('padding-unit').value);
+  $('media-padding').value=style?.padding ?? 3.5;
   $('slide-font').value=style?.font ?? 'default';$('bold-weight').value=style?.weight ?? 'default';
   $('bold-effect').value=style?.effect ?? 'default';
   const accent=themes[name][2];
@@ -1931,6 +1978,25 @@ function editTypography(){
   $('clear-theme-image').disabled=!style?.image;
   paintTheme(name);
 }
+function updatePadding(){
+  const name=$('theme').value,unit=$('padding-unit').value,amount=$('media-padding').valueAsNumber;
+  if(!validPadding(amount,unit))return;
+  const style=typography[name] ??= {font:'default',weight:'default',effect:'default',color:null};
+  style.padding=amount;style.paddingUnit=unit;
+  paintTheme(name);
+}
+$('media-padding').oninput=updatePadding;
+$('media-padding').onchange=()=>{
+  const field=$('media-padding');
+  if(!field.value || !field.validity.valid)editTypography();
+};
+$('padding-unit').oninput=()=>{
+  const field=$('media-padding'),unit=$('padding-unit').value;
+  const scale=Math.min(innerWidth,innerHeight)/100;
+  field.max=paddingLimit(unit);
+  field.value=Math.min(Number(field.max),Math.round(Number(field.value)*(unit==='px'?scale:10/scale))/(unit==='px'?1:10));
+  updatePadding();
+};
 for(const id of ['theme-align','slide-font','bold-weight','bold-effect','bold-color','slide-background']){
   $(id).oninput=()=>{
     const name=$('theme').value;
@@ -1947,8 +2013,8 @@ $('reset-background').onclick=()=>{
 };
 $('reset-type').onclick=()=>{
   const name=$('theme').value,background=typography[name]?.background;
-  const image=typography[name]?.image;
-  if(background || image)typography[name]={background,image,font:'default',weight:'default',effect:'default',color:null};
+  const {image,padding,paddingUnit}=typography[name] || {};
+  if(background || image || padding!=null)typography[name]={background,image,padding,paddingUnit,font:'default',weight:'default',effect:'default',color:null};
   else delete typography[name];
   editTypography();
 };
@@ -1993,7 +2059,9 @@ function paintTheme(name){
   ['surface','ink','accent','panel','display'].forEach((key,i)=>document.documentElement.style.setProperty('--'+key,values[i]));
   const root=document.documentElement,style=typography[name];
   root.style.colorScheme=luminance(values[0])<luminance(values[1])?'dark':'light';
-  root.toggleAttribute('data-theme-align',textAlignments.includes(style?.align));
+  if(textAlignments.includes(style?.align))root.dataset.themeAlign=style.align;
+  else root.removeAttribute('data-theme-align');
+  root.style.setProperty('--media-padding',style?.padding!=null?style.padding+(style.paddingUnit==='px'?'px':'vmin'):'');
   root.style.setProperty('--theme-align',textAlignments.includes(style?.align)?style.align:'');
   root.toggleAttribute('data-font',!!fontChoices[style?.font]);
   root.style.setProperty('--custom-font',fontChoices[style?.font] || '');
@@ -2303,18 +2371,19 @@ function renderCard(p,i){
   const card=doc.createElement('article');card.className='card';card.hidden=true;
   card.id='page-'+(i+1);p.card=card;bindSlideMenu(card,p);
   const a=p.settings;
+  if(Object.hasOwn(turnDuration,a['data-typewriter-speed']))card.dataset.typewriterSpeed=a['data-typewriter-speed'];
   if(textAlignments.includes(a['data-text-align']))card.dataset.textAlign=a['data-text-align'];
   if(a.class?.trim())card.classList.add(...a.class.trim().split(/\s+/));
   const bg=a['data-background-image'] || a['data-background'];
   if(a['data-background-color'])card.style.backgroundColor=a['data-background-color'];
   if(bg && CSS.supports('color',bg))card.style.backgroundColor=bg;
   else if(bg){
-    if(a['data-text-feather']!==undefined)setFeather(card,a['data-text-feather']);
     card.classList.add('photo');card.style.setProperty('--photo','url('+JSON.stringify(p.resolve(bg))+')');
     const opacity=Number(a['data-background-opacity']??1);
     card.style.setProperty('--veil','rgba(12,21,30,'+(1-Math.max(0,Math.min(1,opacity)))+')');
     card.style.setProperty('--size',a['data-background-size'] || 'cover');
   }
+  if(a['data-text-feather']!==undefined)setFeather(card,a['data-text-feather']);
   const media=p.body.querySelectorAll('img,video');
   for(const video of p.body.querySelectorAll('video')){
     video.autoplay=false;video.controls=true;video.playsInline=true;
@@ -2361,14 +2430,15 @@ function syncEditor(){
     $('source-text').value=sourceDrafts.get(name) ?? file?.text ?? '';
     $('source-text').setSelectionRange(page?.start ?? 0,page?.start ?? 0);
     $('source-text').disabled=!file;$('save-source').disabled=!file;
-    $('source-file').textContent=name || 'No visible chapter';
+    $('source-file').textContent=file?.playlist || name || 'No visible chapter';
     editingFile=name;
     sharedUsage(name);
   }
   updateDirtyIndicator(activeFiles.find(f=>f.name===name));
   syncSourcePosition(page);
-  $('write-source').disabled=!page || !window.showOpenFilePicker || writingSource;
-  $('write-source').title=window.showOpenFilePicker?'Write this chapter to disk':'Direct file saving requires a browser with local file access, such as Chrome or Edge';
+  const inline=collection?.playlists?.has(collection.current) && activeFiles.find(f=>f.name===name)?.playlist;
+  $('write-source').disabled=!page || (inline?!collection.directory:!window.showOpenFilePicker) || writingSource;
+  $('write-source').title=inline?'Save the whole Markdown playlist':window.showOpenFilePicker?'Write this chapter to disk':'Direct file saving requires a browser with local file access, such as Chrome or Edge';
   $('source-status').textContent=sourceMessages.get(name) || page?.directiveWarnings?.[0] || 'Edits update the preview. Save or download to keep your chapter.';
 }
 $('edit-source').onclick=()=>{
@@ -2405,7 +2475,7 @@ function updateSource(name){
     }
     const replacement=new Map();
     for(const {chapter,parsed,slides,inputOptions,outputOptions} of updates){
-      Object.assign(chapter,{cover:parsed.cover,name:parsed.name || chapter.file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' '),css:parsed.css,inputOptions,outputOptions});
+      Object.assign(chapter,{cover:parsed.cover,name:parsed.name || (activeFiles.find(f=>f.name===chapter.file)?.playlist?inlineLabel(slides[0].raw || text):null) || chapter.file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' '),css:parsed.css,inputOptions,outputOptions});
       const old=allPages.filter(p=>p.chapter===chapter);
       old.forEach(p=>{p.card.querySelectorAll('audio,video').forEach(m=>m.pause());p.card.remove()});
       slides.forEach((p,i)=>{renderCard(p,i);p.step=Math.min(old[i]?.step || 0,p.fragments.length)});
@@ -2442,6 +2512,7 @@ $('source-text').onblur=()=>updateSource(editingFile);
 $('save-source').onclick=()=>{
   const file=activeFiles.find(f=>f.name===editingFile);
   if(!file)return;
+  if(file.playlist && collection?.playlists?.has(collection.current))return saveInlinePlaylist(true);
   const url=URL.createObjectURL(new Blob([sourceDrafts.get(file.name) ?? file.text],{type:'text/markdown;charset=utf-8'}));
   const link=document.createElement('a');link.href=url;link.download=file.name.split('/').pop();
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -2773,7 +2844,7 @@ function loadDeck(files,title,resolve,identity=title,format){
     const parsed=parseChapter(file.text,opts,chapterResolver(file.name,resolve));
     chapter.outputOptions={...opts};chapter.css=parsed.css;chapter.cover=parsed.cover;
     if(!parsed.slides.length)continue;
-    chapter.name=parsed.name || chapter.name;
+    chapter.name=parsed.name || (file.playlist?inlineLabel(file.text):chapter.name);
     styles.push(parsed.css);groups.push(chapter);
     const occurrences=new Map();
     for(const slide of parsed.slides){
@@ -2784,7 +2855,7 @@ function loadDeck(files,title,resolve,identity=title,format){
     }
     chapter.end=list.length;
   }
-  if(!list.length)throw Error('No slides found. Choose a folder with Markdown files at its top level.');
+  if(!list.length)throw Error('No slides found. Choose a folder with Markdown files in it or its subfolders.');
   activeBreaks=next;
   setDeckControls(true);$('viewport').setAttribute('aria-label','Slides');
   finishRun();
@@ -3646,6 +3717,11 @@ function animateText(elements,effect,duration){
 }
 function animateElements(elements,effect,duration){
   if(effect==='off' || !duration || reducedMotion.matches)return;
+  if(effect==='typewriter'){
+    const speed=elements[0]?.closest('.card')?.dataset.typewriterSpeed;
+    if(Object.hasOwn(turnDuration,speed))duration=turnDuration[speed];
+    if(!duration)return;
+  }
   if(effect==='flow' || effect==='typewriter')return animateText(elements,effect,duration);
   let directions=[];
   elements.forEach((el,i)=>{
@@ -3930,11 +4006,14 @@ function chapterPreview(page){
 function mapPreview(page){
   const preview=document.createElement('span');preview.className='map-preview';preview.setAttribute('aria-hidden','true');
   if(page.card.dataset.textAlign)preview.dataset.textAlign=page.card.dataset.textAlign;
+  if(page.card.hasAttribute('data-feather')){
+    preview.dataset.feather='';
+    preview.style.setProperty('--text-feather',page.card.style.getPropertyValue('--text-feather'));
+  }
   if(page.card.classList.contains('photo')){
-    preview.toggleAttribute('data-feather',page.card.hasAttribute('data-feather'));
     preview.classList.add('photo');preview.classList.toggle('pixel-background',page.card.classList.contains('pixel-background'));
     preview.classList.toggle('glow-slide',page.card.classList.contains('glow-slide'));
-    for(const key of ['--photo','--veil','--size','--text-feather'])preview.style.setProperty(key,page.card.style.getPropertyValue(key));
+    for(const key of ['--photo','--veil','--size'])preview.style.setProperty(key,page.card.style.getPropertyValue(key));
   }
   preview.style.backgroundColor=page.card.style.backgroundColor;
   const picture=page.body.querySelector('img,video[poster]');
@@ -4445,18 +4524,19 @@ document.addEventListener('keydown',e=>{
   }
   const dialog=document.querySelector('dialog[open]');
   if(dialog){
-    if(dialog===$('map') && key==='o'){e.preventDefault();if(!e.repeat)dialog.close()}
+    if(dialog===$('map') && key==='m'){e.preventDefault();if(!e.repeat)dialog.close()}
     return;
   }
   if(e.key==='Escape' && (!chapterStrip.nav.hidden || !slideStrip.nav.hidden)){closeStrip(chapterStrip);closeStrip(slideStrip);return}
   if(e.key==='Escape' && document.body.classList.contains('presenting')){presentationView(false);return}
-  const actions={o:'overview',p:'presentation-mode',b:'bookmark',s:reading?'present':'read',m:'edit-source'};
+  if(!$('welcome').hidden)return;
+  const actions={m:'overview',f:'presentation-mode',p:'presentation-mode',b:'bookmark',s:reading?'present':'read',e:'edit-source'};
   if(Object.hasOwn(actions,key)){
     const button=$(actions[key]);
     if(button.disabled)return;
     e.preventDefault();
     if(e.repeat)return;
-    if(key==='m' && document.body.classList.contains('presenting'))presentationView(false);
+    if(key==='e' && document.body.classList.contains('presenting'))presentationView(false);
     button.click();return;
   }
   if(e.code==='Space' && e.target.closest('button,a') && e.target!==$('next') && e.target!==$('prev'))return;
@@ -4502,9 +4582,10 @@ function downloadSettings(filename,marker,title,data){
 }
 function exportSetup(){downloadSettings('deckloom-setup.md',setupMarker,'Deckloom setup',captureSetup())}
 function exportIndex(){
+  if(collection?.playlists?.has(collection.current))return saveInlinePlaylist(true);
   const talks=new Map(collection?.indexes);
   talks.set(collection?.hasManifest?collection.current:'',captureSetup());
-  downloadSettings(indexName,indexMarker,'Deckloom folder index',{version:1,talks:[...talks],designs:collection?.designs,active:collection?.current});
+  downloadSettings(indexName,indexMarker,'Deckloom folder index',legacyIndexData(collection,collection?.current,talks));
   setupMessage('Place '+indexName+' in the folder you open with Deckloom.');
 };
 function settingsJson(text,marker){
@@ -4652,7 +4733,11 @@ function showTalk(library,name,remember=true){
     loadDeck(files,name,resolve,hasManifest?JSON.stringify([root,name]):root,format);
   }catch(err){fresh.forEach(u=>URL.revokeObjectURL(u));throw err}
   assetFiles=library.embedded?null:references;blobs.forEach(u=>URL.revokeObjectURL(u));blobs=fresh;
+  refreshButton.hidden=!!library.embedded;
   collection=library;library.current=name;sharedUsage(editingFile);
+  const playlist=library.playlists?.get(name);
+  $('export-index').lastChild.textContent=playlist?'Download playlist':'Export index';
+  $('export-index').title=playlist?'Download the current presentation as a Markdown playlist':'Download deckloom-index.md';
   $('talk-choice').replaceChildren(...Array.from(lists.keys(),title=>new Option(title,title)));
   $('book').hidden=hasManifest;
   $('talk-choice').value=name;$('talk-picker').hidden=!hasManifest;$('error').hidden=true;
@@ -4667,19 +4752,141 @@ $('talk-choice').onchange=e=>{
     e.target.value=collection.current;$('error').textContent=err.message;$('error').hidden=false;
   }
 };
-$('open').onclick=()=>$('folder').click();
-$('welcome-open').onclick=()=>$('folder').click();
-$('welcome-folder').onchange=$('folder').onchange=e=>{
+const refreshButton=$('refresh-content');
+function checkRefresh(lib){
+  if(lib!==collection || lib.embedded)throw Error('Open a local presentation folder first.');
+  if(writingSource || sourceDrafts.size)throw Error('Finish your Markdown edit before refreshing.');
+  const files=new Map(lib.sources);
+  for(const file of activeFiles)files.set(file.name,file);
+  for(const file of files.values()){
+    const saved=savedSource.get(file);
+    if(saved && saved.text!==file.text)throw Error('Save '+file.name+' before refreshing. Your edits are still open.');
+  }
+}
+function discoverChapters(paths){
+  const files=[];
+  for(const path of paths.keys()){
+    const parts=path.split('/'),file=parts.pop().toLowerCase();
+    if(playlistPath(path) || !file.endsWith('.md') || [indexName,legacyIndexName].includes(file))continue;
+    if(parts.some(part=>part.startsWith('.') || part==='node_modules'))continue;
+    files.push(path);
+  }
+  const compare=new Intl.Collator(undefined,{numeric:true}).compare;
+  return files.sort((a,b)=>{
+    const x=a.split('/'),y=b.split('/');
+    for(let i=0;;i++){
+      const left=i===x.length-1,right=i===y.length-1;
+      if(left!==right)return left?-1:1;
+      if(left || x[i]!==y[i])return compare(x[i],y[i]) || (x[i]<y[i]?-1:x[i]>y[i]?1:0);
+    }
+  });
+}
+async function refreshContent(lib,root,paths,directory,id){
+  if(root!==lib.root)throw Error('Select the original folder, '+lib.root+', to refresh.');
+  const name=lib.current;
+  const sources=new Map(lib.sources);
+  // Refresh the existing library without changing the saved presentation lists.
+  for(const file of lib.lists.get(name)){
+    if(!sources.get(file)?.playlist && !paths.has(file))throw Error('Missing '+file+'. The presentation was left unchanged.');
+  }
+  await Promise.all([...new Set([...discoverChapters(paths),...sources.keys()])].map(async file=>{
+    if(sources.get(file)?.playlist)return;
+    if(paths.has(file))sources.set(file,{name:file,text:await paths.get(file).text()});
+    else sources.delete(file);
+  }));
+  if(id!==importId || collection!==lib || name!==lib.current)return;
+  checkRefresh(lib);
+  const old=pages[index],offset=old?index-old.chapter.start:0;
+  const indexes=new Map(lib.indexes);
+  indexes.set(lib.hasManifest?name:'',captureSetup());
+  // Keep the index conflict check tied to the version originally opened.
+  const originalIndex=lib.paths.get(indexName);
+  if(originalIndex)paths.set(indexName,originalIndex);
+  else paths.delete(indexName);
+  const next={...lib,paths,sources,indexes,directory,lists:new Map(lib.lists),playlists:new Map(lib.playlists)};
+  for(const [title,oldEntry] of next.playlists){
+    const raw=await paths.get(oldEntry.path)?.text();
+    if(raw==null || raw===oldEntry.original)continue;
+    const entry=readPlaylist(oldEntry.path,raw);
+    if(entry.name!==title)throw Error('Reopen the folder to load renamed playlists.');
+    for(const f of oldEntry.inline)sources.delete(f.name);
+    registerPlaylist(next,entry);
+  }
+  if(id!==importId || collection!==lib || name!==lib.current)return;
+  checkRefresh(lib);
+  showTalk(next,name,false);
+  if(old && pages[index]?.markId!==old.markId){
+    const chapter=chapters.find(c=>c.file===old.chapter.file);
+    if(chapter && !chapter.excluded)jump(Math.min(chapter.start+offset,chapter.end-1),false,old.step);
+  }
+  setupMessage('Refreshed from '+root+'.');
+}
+async function readFolder(directory,lib=null){
+  const paths=new Map(),entries=[],id=++importId;
+  async function visit(folder,prefix){
+    for await(const entry of folder.values()){
+      if(id!==importId)return;
+      const key=prefix+entry.name;
+      if(entry.kind==='directory'){
+        if(!['.git','.hg','.svn'].includes(entry.name))await visit(entry,key+'/');
+      }else entries.push([key,entry]);
+    }
+  }
+  await visit(directory,'');
+  for(let i=0;i<entries.length;i+=32){
+    if(id!==importId)return;
+    const batch=await Promise.all(entries.slice(i,i+32).map(async ([key,entry])=>[key,await entry.getFile()]));
+    for(const [key,file] of batch)paths.set(key,file);
+  }
+  if(id!==importId)return;
+  if(lib)await refreshContent(lib,directory.name,paths,directory,id);
+  else await openPresentationFolder(directory.name,paths,id,directory);
+}
+async function chooseFolder(lib=null){
+  const fallback=lib?$('refresh-folder'):$('folder');
+  if(!window.showDirectoryPicker){fallback.click();return}
+  let directory;
+  try{
+    directory=await window.showDirectoryPicker({id:'deckloom-presentations',mode:'read'});
+  }catch(err){
+    if(err.name!=='AbortError')fallback.click();
+    return;
+  }
+  await readFolder(directory,lib);
+}
+$('open').onclick=$('welcome-open').onclick=()=>chooseFolder().catch(folderError);
+refreshButton.onclick=async()=>{
+  const lib=collection;
+  try{
+    checkRefresh(lib);
+    refreshButton.disabled=true;
+    if(!lib.directory){await chooseFolder(lib);return}
+    if(await lib.directory.requestPermission({mode:'read'})!=='granted'){
+      setupMessage('Allow folder access to refresh your slides.');return;
+    }
+    await readFolder(lib.directory,lib);
+  }catch(err){setupMessage(err.message)}
+  finally{refreshButton.disabled=false}
+};
+let droppedDirectory;
+$('refresh-folder').onchange=$('welcome-folder').onchange=$('folder').onchange=async e=>{
   const selected=[...e.target.files];e.target.value='';if(!selected.length)return;
   const root=selected[0].webkitRelativePath.split('/')[0];
   const paths=new Map(selected.map(f=>[f.webkitRelativePath.slice(root.length+1),f]));
-  openPresentationFolder(root,paths,++importId);
+  const id=++importId;
+  if(e.target===$('refresh-folder')){
+    try{await refreshContent(collection,root,paths,null,id)}catch(err){setupMessage(err.message)}
+    return;
+  }
+  const handle=e.target===$('welcome-folder')?await droppedDirectory:null;
+  droppedDirectory=null;
+  if(id===importId)openPresentationFolder(root,paths,id,handle?.kind==='directory' && handle.name===root?handle:null);
 };
 function folderError(err){
   if(!$('welcome').hidden)$('welcome-status').textContent=err.message;
   else {$('error').textContent=err.message;$('error').hidden=false}
 }
-async function openPresentationFolder(root,paths,id){
+async function openPresentationFolder(root,paths,id,directory=null){
   try{
     const manifest=paths.get('chapterbook.json');
     let designs,active,indexes=new Map(),indexError='';
@@ -4687,11 +4894,9 @@ async function openPresentationFolder(root,paths,id){
     if(indexFile){
       try{const index=readIndex(await indexFile.text());indexes=new Map(index.talks);designs=index.designs;active=index.active}catch(err){indexError='Folder index skipped. '+err.message}
     }
-    // Read every root chapter, including files added after a presentation was saved.
-    const rootChapters=[...paths.keys()].filter(path=>!path.includes('/') && /\.md$/i.test(path) && ![indexName,legacyIndexName].includes(path))
-      .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    const lists=manifest?presentationLists(await manifest.text(),paths,!!indexFile&&!indexError):new Map([[root,rootChapters]]);
-    const names=new Set(rootChapters);
+    const chapterFiles=discoverChapters(paths);
+    const lists=manifest?presentationLists(await manifest.text(),paths,!!indexFile&&!indexError):new Map([[root,chapterFiles]]);
+    const names=new Set(chapterFiles);
     for(const files of lists.values())for(const path of files)if(paths.has(path))names.add(path);
     if(!designs && !manifest && indexes.size && !indexes.has('')){
       designs=[...indexes].map(([name,setup])=>[name,setup?.chapters]);
@@ -4701,12 +4906,14 @@ async function openPresentationFolder(root,paths,id){
     }
     const sources=new Map(await Promise.all([...names].map(async name=>[name,{name,text:await paths.get(name).text()}])));
     if(id!==importId)return;
-    if(!manifest)lists.set(root,rootChapters.filter(path=>!isSetup(sources.get(path).text)));
-    const library={root,paths,lists,sources,indexes,hasManifest:!!manifest,savedActive:active};
+    if(!manifest)lists.set(root,chapterFiles.filter(path=>!isSetup(sources.get(path).text)));
+    const library={root,paths,lists,sources,directory,indexes,hasManifest:!!manifest,savedActive:active};
     loadDesigns(library,designs);
     if(designs?.length&&!library.designs)throw Error('Invalid presentation list in the folder index. Check the names and Markdown file paths.');
+    await loadPlaylists(library);
+    if(id!==importId)return;
     library.active=library.lists.has(active)?active:library.lists.keys().next().value;
-    if(indexFile && !indexError && (library.designs || [...indexes.values()].some(s=>s?.chapters?.length))){
+    if(library.playlists.size || library.playlistWarning || indexFile && !indexError && (library.designs || [...indexes.values()].some(s=>s?.chapters?.length))){
       endTour(false);openLibrary(library);return;
     }
     showTalk(library,library.active);
@@ -4722,6 +4929,9 @@ welcome.ondragenter=e=>{if(e.dataTransfer.types.includes('Files'))welcome.classL
 welcome.ondragleave=e=>{if(!welcome.contains(e.relatedTarget))welcome.classList.remove('drag-over')};
 welcome.ondrop=e=>{
   welcome.classList.remove('drag-over');
+  const item=e.dataTransfer.items[0];
+  droppedDirectory=e.target===$('welcome-folder') && item?.getAsFileSystemHandle
+    ?item.getAsFileSystemHandle().catch(()=>null):null;
   if(e.target!==$('welcome-folder')){
     e.preventDefault();$('welcome-status').textContent='Drop your folder inside the marked area.';
   }
@@ -4821,13 +5031,14 @@ function installSpeakerSettings(doc){
   function sync(){
     for(const [source,control] of fields){
       control.disabled=source.disabled;
+      if(source.id==='media-padding')control.max=source.max;
       if(control.classList.contains('alignment-buttons'))showAlignment(control,source.dataset.value);
       else if(control.type==='checkbox')control.checked=source.checked;
       else if(!['file','button','submit'].includes(control.type))control.value=source.value;
     }
   }
   const groups=[
-    ['Appearance',[['theme','Theme'],['slide-font','Slide font'],['theme-align','Text alignment'],['bold-weight','Bold weight'],['bold-effect','Bold effect'],['bold-color','Bold color'],['slide-background','Slide background'],['reset-background'],['theme-image','Default background image'],['clear-theme-image'],['reset-type']]],
+    ['Appearance',[['theme','Theme'],['slide-font','Slide font'],['theme-align','Text alignment'],['media-padding','Media padding'],['padding-unit','Padding unit'],['bold-weight','Bold weight'],['bold-effect','Bold effect'],['bold-color','Bold color'],['slide-background','Slide background'],['reset-background'],['theme-image','Default background image'],['clear-theme-image'],['reset-type']]],
     ['Playback',[['video-autoplay','Video autoplay'],['main-transition','Main chapter transition'],['main-elements','Main chapter entrance'],['sub-elements','Subchapter entrance'],['element-transition','Slide entrance'],['fragment-transition','Fragment reveal'],['main-speed','Main chapter speed'],['sub-speed','Subchapter speed'],['slide-speed','Ordinary slide speed'],['fragment-speed','Fragment speed']]],
     ['Progress display',[['counter-mode','Slide counter'],['show-progress','Show progress bar'],['present-progress','Also show in presentation view']]]
   ];
@@ -5032,8 +5243,17 @@ function embeddedLibrary(){
   return {embedded:true,root,current:root,paths:new Map(),sources:new Map(activeFiles.map(f=>[f.name,f])),
     lists:new Map([[root,activeFiles.map(f=>f.name)]]),indexes:new Map(),hasManifest:false};
 }
-async function saveLibraryIndex(lib,next,name){
-  const data={version:1,active:name,designs:next.designs,talks:[...next.indexes]};
+async function saveLibraryIndex(lib,next,name,separate=false){
+  if(separate || lib.playlists?.has(name)){
+    const entry=playlistMarkdown(lib,name,next.indexes.get(name),next.sources);
+    const message=await writePlaylist(lib,entry);
+    next.sources=new Map(next.sources);next.playlists=new Map(lib.playlists);
+    for(const file of lib.playlists?.get(name)?.inline || [])next.sources.delete(file.name);
+    for(const [id,file] of next.sources)if(file.playlist==='draft')next.sources.delete(id);
+    registerPlaylist(next,entry);
+    return message;
+  }
+  const data=legacyIndexData(next,name,next.indexes);
   let message;
   let handle=lib.indexHandle;
   if(!handle && window.showSaveFilePicker){
@@ -5056,6 +5276,9 @@ async function saveLibraryIndex(lib,next,name){
   return message;
 }
 $('versions').onclick=()=>{
+  const isPlaylist=!!collection?.playlists?.has(collection.current);
+  $('copy-playlist').checked=isPlaylist;
+  $('copy-playlist').disabled=isPlaylist || !!collection?.embedded;
   $('presentation-name').value=($('book').textContent || 'Presentation')+' copy';
   $('version-message').textContent='';$('version-dialog').showModal();$('presentation-name').select();
 };
@@ -5069,11 +5292,11 @@ $('save-named').onsubmit=async e=>{
   if(!indexes.has(lib.current))indexes.set(lib.current,indexes.get('') || setup);
   indexes.delete('');lists.set(name,[...setup.chapters]);indexes.set(name,{...setup,cover:''});
   const designs=[...lists];
-  const next={...lib,lists,indexes,designs,hasManifest:true};
+  const next={...lib,lists,indexes,designs,hasManifest:true,sources:new Map(lib.sources)};
   button.disabled=true;
   try{
-    const message=await saveLibraryIndex(lib,next,name);
     for(const file of activeFiles)next.sources.set(file.name,file);
+    const message=await saveLibraryIndex(lib,next,name,$('copy-playlist').checked);
     showTalk(next,name,false);$('version-dialog').close();setupMessage(message);
   }catch(err){status.textContent=err.name==='AbortError'?'Save canceled.':err.message}finally{button.disabled=false}
 };
@@ -5280,7 +5503,8 @@ $('use-background').onclick=()=>{
 function setFeather(card,value){
   card.dataset.feather='';
   const n=Math.max(0,Math.min(24,Number(value)||0));
-  card.style.setProperty('--text-feather',n?'0 0 '+n+'px #000, 0 1px '+Math.max(1,n/3)+'px #000':'none');
+  const color=card.classList.contains('photo')?'#000':'color-mix(in srgb, currentColor 32%, transparent)';
+  card.style.setProperty('--text-feather',n?'0 0 '+n+'px '+color+', 0 1px '+Math.max(1,n/3)+'px '+color:'none');
 }
 $('text-feather').oninput=e=>{setFeather(pages[index].card,e.target.value);$('feather-value').textContent=e.target.value+' px'};
 $('text-feather').onchange=e=>editBackground({'data-text-feather':e.target.value});
@@ -5597,6 +5821,7 @@ $('new-chapter-form').onsubmit=async event=>{
 };
 async function saveChapter(){
   const file=activeFiles.find(f=>f.name===editingFile);
+  if(file?.playlist && collection?.playlists?.has(collection.current))return saveInlinePlaylist(false);
   if(!file || writingSource || !window.showOpenFilePicker)return;
   const library=collection?.embedded?null:collection,name=file.name,text=sourceDrafts.get(name) ?? file.text;
   const baseline=savedSource.get(file) || {text:file.text};
@@ -5701,9 +5926,9 @@ const hints={
   'show-progress':'Show a bar indicating your position among visible slides.',
   'present-progress':'Include your selected counter and bar in presentation and audience views.',
   'restart-tour':'Replay the introduction to folders, chapters and Map.',
-  'edit-source':'Edit the Markdown chapter beside its live slide preview (M).',
+  'edit-source':'Edit the Markdown chapter beside its live slide preview (E).',
   'slide-details':'View notes and adjust or restore this slide’s background image.',
-  overview:'Explore chapter covers, search slides, and zoom around the map (O).',
+  overview:'Explore chapter covers, search slides, and zoom around the map (M).',
   present:'Show one slide at a time and reveal fragments as you advance.',
   read:'Read all visible slides and their fragments in a continuous scroll.',
   'write-source':'Save the edited Markdown directly to a chapter file in a supported browser.',
@@ -5712,7 +5937,7 @@ const hints={
   'restore-image':'Put the background image back into the slide as an ordinary image.',
   'background-fit':'Fill the slide or keep the whole background image visible.',
   'background-dim':'Darken the background so text is easier to read.',
-  'text-feather':'Adjust the shadow around text on a background image.',
+  'text-feather':'Adjust the shadow around text on this slide.',
   'prev':'Go back one reveal step or slide.','next':'Reveal the next fragment or advance one slide.',
   'slide-background':'Choose a solid background for ordinary slides in this theme.',
   'reset-background':'Restore this theme’s original slide background.',
@@ -5755,9 +5980,9 @@ $('organize').onclick=()=>{
   $('organize-dialog').showModal();
 };
 const workspaceCommands=[
-  ['library','Presentation library'],['overview','Chapter map','O'],['theme-picker','Settings',','],
+  ['library','Presentation library'],['overview','Chapter map','M'],['theme-picker','Settings',','],
   ['slide-details','Slide settings'],['save-menu','Save & export'],['check-talk','Media & layout check'],
-  ['edit-source','Edit Markdown','M'],['bookmark','Toggle bookmark','B'],['presentation-mode','Presentation view','P'],
+  ['edit-source','Edit Markdown','E'],['bookmark','Toggle bookmark','B'],['presentation-mode','Presentation view','F / P'],
   ['speaker','Presenter window'],['rehearse','Rehearse'],['organize','Organize chapters'],['shortcuts','Keyboard shortcuts','?']
 ];
 function commandLabel(element,label,key){
@@ -5811,6 +6036,176 @@ document.addEventListener('keydown',e=>{
   if(action){e.preventDefault();if(!e.repeat)$(action).click()}
 });
 
+// A playlist references chapters by their root-relative paths. Each intervening
+// Markdown slide has a private identity in the playlist's own media directory.
+function playlistPath(path){
+  return /^presentations\/[^/]+\.md$/i.test(path) && ![indexName,legacyIndexName].includes(path.split('/')[1].toLowerCase());
+}
+function inlineLabel(text){
+  return text.match(/^#{1,6}\s+(.+)$/m)?.[1].trim() || 'Presentation slide';
+}
+function playlistParts(body){
+  const fenced=protectFences(body);
+  return splitSlides(fenced.text,{separator:'^---[ \\t]*$',verticalSeparator:'^!include[ \\t]+[^\\n]+$'})
+    .flatMap(({body,after})=>{
+      const text=fenced.restore(body).replace(/^\n+|\n+$/g,'');
+      const list=text.trim()?[{text}]:[];
+      if(after.startsWith('!include'))list.push({file:after.slice(8).trim()});
+      return list;
+    });
+}
+function readPlaylist(path,original){
+  const raw=original.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const header=raw.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
+  const fields=new Map(),extra=[];
+  for(const line of header?.[1].split('\n') || []){
+    const pair=line.match(/^(name|theme|deckloom):\s*(.*)$/);
+    if(pair)fields.set(pair[1],pair[2]);else extra.push(line);
+  }
+  const value=key=>(fields.get(key)||'').trim().replace(/^(["'])(.*)\1$/,'$2');
+  const name=value('name') || path.split('/').pop().slice(0,-3);
+  const themeName=value('theme') || 'Forest';
+  const theme=Object.keys(themes).find(id=>[id,themes[id][5]].some(t=>t.toLowerCase()===themeName.toLowerCase()));
+  if(!theme)throw Error('Unknown theme “'+themeName+'”.');
+  const files=[],inline=[];
+  for(const part of playlistParts(raw.slice(header?.[0].length || 0))){
+    if(part.file!==undefined){
+      const file=part.file.replace(/^\.\//,'');
+      if(!/\.md$/i.test(file) || file.split('/').some(v=>!v || v==='.' || v==='..') || /[\\:]/.test(file) ||
+         playlistPath(file) || [indexName,legacyIndexName].includes(file.split('/').pop().toLowerCase()))
+        throw Error('Use a chapter path from the folder root after !include. Found '+file);
+      if(files.includes(file))throw Error('Repeated chapter: '+file);
+      files.push(file);
+    }else{
+      const id=path.slice(0,-3)+' · '+(inline.length+1)+'.md';
+      inline.push({name:id,text:part.text,playlist:path});files.push(id);
+    }
+  }
+  if(!files.length)throw Error('Add Markdown or an !include line.');
+  const settings=JSON.parse(fields.get('deckloom') || '{}');
+  const setup={mode:'slides',bookmarks:[],position:null,mainElements:'scatter',subElements:'fly',autoplay:'off',
+    animationSpeeds:{main:'slow',sub:'normal',slide:'fast',fragment:'slow'},...settings,
+    version:1,theme,chapters:files};
+  return {path,name,files,inline,setup,extra,original};
+}
+function registerPlaylist(lib,entry){
+  lib.playlists.set(entry.name,entry);
+  lib.lists.set(entry.name,entry.files);
+  lib.indexes.set(entry.name,entry.setup);
+  for(const file of entry.inline)lib.sources.set(file.name,file);
+  lib.hasManifest=true;
+  lib.designs=[...lib.lists];
+}
+async function loadPlaylists(lib){
+  const files=[...lib.paths.keys()].filter(playlistPath).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  lib.playlists=new Map();
+  if(!files.length)return;
+  const warnings=[];
+  let first=true;
+  for(const path of files){
+    try{
+      const raw=await lib.paths.get(path).text();
+      if(isSetup(raw))continue;
+      const entry=readPlaylist(path,raw);
+      if(first && !lib.hasManifest){
+        if(lib.indexes.has('')){
+          lib.indexes.set(lib.root,lib.indexes.get(''));lib.indexes.delete('');
+        }else lib.lists.clear();
+      }
+      first=false;
+      if(lib.lists.has(entry.name))throw Error('Choose a unique presentation name for “'+entry.name+'”.');
+      registerPlaylist(lib,entry);
+    }catch(error){warnings.push(path+' — '+error.message)}
+  }
+  if(warnings.length && !lib.playlists.size && !lib.hasManifest)throw Error(warnings.join(' '));
+  lib.playlistWarning=warnings.join(' ');
+}
+function playlistMarkdown(lib,name,setup,sources){
+  const old=lib.playlists?.get(name);
+  if(!old && /[\\/:*?"<>|\r\n]/.test(name))throw Error('Use a presentation name that is also a valid filename.');
+  const path=old?.path || 'presentations/'+name+'.md';
+  if(!playlistPath(path) || !old && [...lib.playlists?.values() || []].some(item=>item.path.toLowerCase()===path.toLowerCase()))
+    throw Error('Choose a different playlist filename.');
+  const parts=[],keys=new Map();
+  let n=0;
+  for(const file of setup.chapters){
+    const source=sources.get(file);
+    if(source?.playlist){
+      const parsed=playlistParts(source.text);
+      if(parsed.length!==1 || !parsed[0].text)throw Error('Keep each inline slide in its own block. Edit the playlist file to add !include or --- lines.');
+      parts.push(source.text);keys.set(file,path.slice(0,-3)+' · '+(++n)+'.md');
+    }else parts.push('!include '+file);
+  }
+  const key=f=>keys.get(f) || f;
+  const settings={...setup};
+  for(const field of ['theme','chapters','version'])delete settings[field];
+  settings.hidden=(setup.hidden || []).map(key);
+  settings.parents=(setup.parents || []).map(pair=>pair.map(key));
+  settings.chapterCovers=Object.fromEntries(Object.entries(setup.chapterCovers || {}).map(([f,v])=>[key(f),v]));
+  const position=p=>({...p,slide:[key(p.slide[0]),...p.slide.slice(1)]});
+  if(setup.position)settings.position=position(setup.position);
+  if(!setup.position?.step && setup.position?.slide[0]===setup.chapters[0] && !setup.position.slide[2] &&
+      allPages.find(page=>page.chapter.file===setup.chapters[0])?.bookmarkTitle===setup.position.slide[1])delete settings.position;
+  settings.bookmarks=(setup.bookmarks || []).map(position);
+  const defaults={mode:'slides',counterMode:'pages',showProgress:true,presentProgress:false,mainTransition:'zoom',
+    fragmentTransition:'scatter-zoom',mainElements:'scatter',subElements:'fly',elementTransition:'fade',autoplay:'off'};
+  for(const [k,v] of Object.entries(settings)){
+    if(v==null || v==='' || v===defaults[k] || typeof v==='object' && !Object.keys(v).length)delete settings[k];
+  }
+  if(JSON.stringify(settings.animationSpeeds)===JSON.stringify({main:'slow',sub:'normal',slide:'fast',fragment:'slow'}))delete settings.animationSpeeds;
+  if(JSON.stringify(settings.slideBreaks)===JSON.stringify(defaultBreaks))delete settings.slideBreaks;
+  const header=['---','name: '+name,'theme: '+setup.theme,...(old?.extra || [])];
+  if(Object.keys(settings).length)header.push('deckloom: '+JSON.stringify(settings));
+  const entry=readPlaylist(path,[...header,'---','',parts.join('\n\n---\n\n'),''].join('\n'));
+  if(entry.files.length!==parts.length || entry.name!==name)throw Error('Check the playlist name and slide separators before saving.');
+  return entry;
+}
+async function writePlaylist(lib,entry,download=false){
+  const {path,name,original}=entry,filename=path.split('/')[1];
+  const old=lib.playlists?.get(name);
+  if(!download && lib.directory){
+    const root=lib.directory;
+    if(!root.requestPermission || await root.requestPermission({mode:'readwrite'})==='granted'){
+      const folder=await root.getDirectoryHandle(path.split('/')[0],{create:true});
+      const handle=await folder.getFileHandle(filename,{create:!old});
+      const current=await (await handle.getFile()).text();
+      if(current!==(old?.original ?? ''))throw Error(path+' changed on disk. Reopen the folder before saving.');
+      const writer=await handle.createWritable();
+      try{await writer.write(original);await writer.close()}catch(err){await writer.abort().catch(()=>{});throw err}
+      return 'Saved '+path+'.';
+    }
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([original],{type:'text/markdown;charset=utf-8'}));
+  link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  return 'Downloaded '+filename+'. Place it in presentations/ and reopen the folder.';
+}
+function legacyIndexData(lib,name,indexes){
+  const legacy=([key])=>!lib?.playlists?.has(key);
+  const designs=lib?.designs?.filter(legacy);
+  return {version:1,active:lib?.playlists?.has(name)?designs?.[0]?.[0]:name,designs,talks:[...indexes].filter(legacy)};
+}
+async function saveInlinePlaylist(download){
+  if(writingSource)return;
+  const lib=collection,name=lib.current,file=editingFile;
+  writingSource=true;
+  try{
+    if(sourceDrafts.has(file))updateSource(file);
+    if(sourceDrafts.size)throw Error('Finish your edits before saving the playlist.');
+    const sources=new Map(lib.sources);
+    for(const f of activeFiles)sources.set(f.name,f);
+    const entry=playlistMarkdown(lib,name,captureSetup(),sources);
+    const message=await writePlaylist(lib,entry,download);
+    if(!download && message.startsWith('Saved ')){
+      lib.playlists.set(name,entry);
+      for(const f of activeFiles)if(f.playlist)savedSource.set(f,{text:f.text});
+    }
+    if(file && sources.get(file)?.playlist)sourceMessages.set(file,message);
+    setupMessage(message);
+  }catch(err){sourceMessages.set(file,err.message);setupMessage(err.message)}
+  finally{writingSource=false;syncEditor()}
+}
+
 // Library previews use an inert document. Only the chosen talk is mounted in the viewer.
 function sharedUsage(file){
   const names=collection?[...collection.lists].filter(([,paths])=>paths.includes(file)).map(([name])=>name):[];
@@ -5846,12 +6241,12 @@ const openLibrary=(()=>{
     if(cache.has(id)){
       const entry=cache.get(id);Object.assign(options,entry.options);return entry;
     }
-    const source=lib.sources.get(file);
+    const source=draft?.local?.get(file) || lib.sources.get(file);
     const info={file,name:file,count:0,keywords:'',duration:0};
     try{
       if(!source || isSetup(source.text))throw Error('Missing chapter');
       const parsed=parseChapter(source.text,options,chapterResolver(file,resolve),inert);
-      info.name=parsed.name || file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' ') || file;
+      info.name=parsed.name || (source.playlist?inlineLabel(source.text):null) || file.split('/').pop().replace(/\.md$/i,'').replace(/^\d+[\s._-]+/,'').replace(/[-_]+/g,' ') || file;
       info.count=parsed.slides.length;
       const header=source.text.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1] || '';
       const duration=Number(header.match(/^duration:[ \t]*(\d+(?:\.\d+)?)[ \t]*\r?$/mi)?.[1]);
@@ -6013,20 +6408,42 @@ const openLibrary=(()=>{
       draft.chapterCovers=readCovers(setup,files).chapterCovers;
       draft.format=setup.slideBreaks;
     }
+    draft.local=new Map();
+    $('lib-inline').open=false;$('lib-inline-text').value='';
     nameInput.value=draft.name;nameInput.readOnly=!!name;
     switchView();if(!name)nameInput.focus();
   }
   function switchView(){
     const editing=!!draft;
+    const separate=lib.playlists?.has(draft?.name);
+    $('playlist-choice').hidden=!editing || !!lib.embedded || !!draft?.name;
+    $('lib-playlist').checked=!!separate || (!draft?.name && !!lib.playlists?.size);
+    $('lib-playlist').onchange=()=>{
+      $('lib-inline').hidden=!$('lib-playlist').checked;
+      save.textContent=$('lib-playlist').checked?'Save playlist':'Save to index';
+    };
+    $('lib-playlist').onchange();
     $('library-title').textContent=editing?'Chapter library':'Presentation library';
     $('lib-current').textContent=lib.current?'Edit current chapters':'Browse chapters';
     $('library-back').hidden=$('lib-outline').hidden=filter.hidden=save.hidden=!editing;
     $('lib-current').hidden=$('library-new').hidden=editing;
     search.value='';filter.value='all';search.placeholder=editing?'Search chapters, files or tags…':'Find a presentation…';
-    message.textContent=editing?'Drag chapters into place or use the arrow buttons.':'Open resumes the saved slide. Present starts at the beginning.';
+    message.textContent=editing?'Drag chapters into place or use the arrow buttons.':lib.playlistWarning || 'Open resumes the saved slide. Present starts at the beginning.';
     if(editing)drawOrder();
     refresh();items.scrollTop=0;outline.scrollTop=0;$('library-body').scrollTop=0;
   }
+  let inlineId=0;
+  $('lib-inline-add').onclick=()=>{
+    const field=$('lib-inline-text'),text=field.value.trim(),parts=playlistParts(text);
+    if(parts.length!==1 || !parts[0].text){
+      message.textContent='Enter one Markdown slide without a separator or !include line.';field.focus();return;
+    }
+    const name='presentations/:draft'+(++inlineId)+'.md';
+    draft.local.set(name,{name,text,playlist:'draft'});
+    field.value='';$('lib-inline').open=false;
+    move(name);
+    message.textContent='Slide added at the end. Use the arrows or drag it to its place.';
+  };
   function move(file,target){
     if(!draft || file===target)return;
     const order=draft.order,at=order.indexOf(file);
@@ -6044,7 +6461,7 @@ const openLibrary=(()=>{
     draft.parents.delete(file);draft.hidden.delete(file);changed();
   }
   function changed(file){
-    message.textContent='Changes stay in this draft until you save the index.';
+    message.textContent='Changes stay in this draft until you save.';
     drawOrder();refresh();
     if(file)Array.from(outline.children).find(row=>row.file===file)?.scrollIntoView({block:'nearest'});
   }
@@ -6091,8 +6508,26 @@ const openLibrary=(()=>{
     });
     save.disabled=!rows.some(row=>row.count) || rows.some(row=>row.error);
   }
+  const folded=new Set();
+  function renderFolders(group,query){
+    const nodes=[...group.tiles];
+    for(const [name,child] of group.children){
+      const section=el('details','lib-folder'),heading=el('summary'),grid=el('div','lib-folder-grid');
+      heading.append(el('strong','',name),el('small','',count(child.total,'chapter')));
+      heading.title=child.path;
+      section.open=!!query || !folded.has(child.path);
+      if(!query)section.dataset.folder=child.path;
+      grid.append(...renderFolders(child,query));
+      section.append(heading,grid);nodes.push(section);
+    }
+    return nodes;
+  }
   function refresh(){
+    for(const section of items.querySelectorAll('details[data-folder]')){
+      if(section.open)folded.delete(section.dataset.folder);else folded.add(section.dataset.folder);
+    }
     const query=search.value.toLocaleLowerCase().trim(),nodes=[];
+    const tree={tiles:[],children:new Map(),total:0};
     if(!draft){
       for(const name of lib.lists.keys())if(name.toLocaleLowerCase().includes(query))nodes.push(talkTile(name));
     }else{
@@ -6102,7 +6537,7 @@ const openLibrary=(()=>{
         used.get(path).push(name);
       }
       for(const [file,source] of lib.sources){
-        if(isSetup(source.text))continue;
+        if(isSetup(source.text) || source.playlist && !draft.order.includes(file) && source.playlist!==lib.playlists?.get(draft.name)?.path)continue;
         const info=chapter(file,defaultSeparators(draft.format)),names=used.get(file)||[];
         const included=draft.order.includes(file);
         if(![info.name,file,info.keywords,...names].join(' ').toLocaleLowerCase().includes(query))continue;
@@ -6110,7 +6545,7 @@ const openLibrary=(()=>{
         const tile=el('div','lib-tile lib-chapter');
         const preview=chapterCover(info,draft.chapterCovers.get(file));preview.title=info.name;
         const title=el('strong','lib-label',info.name);
-        tile.append(preview,title,el('small','lib-file',file),el('small','',count(info.count,'slide')+(info.duration?' · '+info.duration+' min':'')));
+        tile.append(preview,title,el('small','lib-file',source.playlist?'Presentation-only slide':file),el('small','',count(info.count,'slide')+(info.duration?' · '+info.duration+' min':'')));
         if(info.keywords)tile.append(el('small','lib-tags',info.keywords));
         if(names.length){
           const usage=el('details','lib-usage');
@@ -6126,15 +6561,29 @@ const openLibrary=(()=>{
           const change=button('',()=>pickCover(info),'lib-change-cover','Change cover for '+info.name);
           change.innerHTML=coverIcon;tile.append(change);
         }
-        nodes.push(tile);
+        let group=tree,path='';
+        tree.total++;
+        for(const folder of file.split('/').slice(0,-1)){
+          path+=folder+'/';
+          if(!group.children.has(folder))group.children.set(folder,{path,tiles:[],children:new Map(),total:0});
+          group=group.children.get(folder);group.total++;
+        }
+        group.tiles.push(tile);
       }
+      nodes.push(...renderFolders(tree,query));
     }
-    $('library-count').textContent=count(nodes.length,draft?'chapter':'presentation');
+    $('library-count').textContent=count(draft?tree.total:nodes.length,draft?'chapter':'presentation');
     items.replaceChildren(...(nodes.length?nodes:[el('p','lib-empty','No matches. Try another search or filter.')]));
   }
   async function commit(){
     const name=nameInput.value.trim();
     if(!name || (!draft.name && (lib.lists.has(name)||lib.indexes.has(name)))){message.textContent='Choose a new presentation name.';nameInput.focus();return}
+    if($('lib-playlist').checked && $('lib-inline-text').value.trim()){
+      message.textContent='Add the draft slide or clear its text before saving.';return;
+    }
+    if(draft.order.some(f=>draft.local.has(f) || lib.sources.get(f)?.playlist) && !$('lib-playlist').checked){
+      message.textContent='Choose a separate Markdown playlist to keep the inline slides.';return;
+    }
     const lists=new Map(lib.lists),indexes=new Map(lib.indexes);
     if(indexes.has('')){indexes.set(lib.root,indexes.get(''));indexes.delete('')}
     const base=indexes.get(name) || captureSetup(),files=draft.order;
@@ -6145,9 +6594,10 @@ const openLibrary=(()=>{
       bookmarks:draft.name?base.bookmarks.filter(b=>files.includes(b.slide[0])):[]};
     indexes.set(name,setup);lists.set(name,files);
     const next={...lib,lists,indexes,hasManifest:true,designs:[...lists],active:name};
+    if(draft.local.size)next.sources=new Map([...lib.sources,...draft.local]);
     saving=true;dialog.inert=true;
     try{
-      const status=await saveLibraryIndex(lib,next,name);
+      const status=await saveLibraryIndex(lib,next,name,$('lib-playlist').checked);
       if(choose(name,false,next))setupMessage(status);
     }catch(err){message.textContent=err.name==='AbortError'?'Save canceled.':err.message}
     finally{saving=false;dialog.inert=false}
@@ -6174,6 +6624,7 @@ const openLibrary=(()=>{
       for(const file of activeFiles)library.sources.set(file.name,file);
       library.indexes.set(library.hasManifest?library.current:'',captureSetup());
     }
+    if(lib!==library)folded.clear();
     lib=library;draft=null;cache=new Map();urls=new Map();
     const local=fileResolver(lib,urls);
     resolve=path=>{const url=local(path);return /^(blob:|data:image\/)/i.test(url)?url:''};
@@ -6621,7 +7072,8 @@ const exportFormats={
 };
 const saveDialog=$('save-dialog'),revealChoice=$('include-reveals');
 function reviewExport(id){
-  const spec=exportFormats[id];
+  const spec=id==='export-index' && collection?.playlists?.has(collection.current)?
+    {...exportFormats[id],description:'Markdown playlist with presentation-only slides, notes, chapter references and settings.',action:'Download playlist'}:exportFormats[id];
   const audience=!spec.private && !spec.index;
   $('export-name').textContent=$(id).textContent.trim();
   $('export-description').textContent=spec.description;
@@ -6631,7 +7083,7 @@ function reviewExport(id){
   const rows=[
     ['Visible slides ('+pages.length+')',!spec.index],
     ['Reveal content',!!spec.private || (audience && revealChoice.checked)],
-    ['Private speaker notes',!!spec.private],
+    ['Private speaker notes',!!spec.private || id==='export-index' && collection?.playlists?.has(collection.current)],
     ['Hidden chapters ('+chapters.filter(c=>c.excluded).length+')',!!spec.private],
     ['Chapter file list & bookmarks',!audience]
   ];
